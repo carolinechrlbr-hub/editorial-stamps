@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..48,400..700,0&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; -webkit-font-smoothing: antialiased; }
+  ::selection { background: #D7EAFF; }
+  .ms { font-family: 'Material Symbols Rounded'; font-weight: 500; line-height: 1; white-space: nowrap; direction: ltr; -webkit-font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; }
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-thumb { background: #DCDEE1; border-radius: 6px; border: 3px solid #fff; }
+  input::placeholder { color: #9A9DA0; }
+</style>
+</helmet>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#EAF4FF"/><rect x="30" y="34" width="40" height="20" rx="5" fill="none" stroke="#2763AE" stroke-width="4"/><rect x="36" y="60" width="28" height="7" rx="3" fill="#2763AE"/></svg></template>
+<div style="min-height:100vh; background:#fff; color:#181B1F; font-family:'IBM Plex Sans',sans-serif;">
+
+  <!-- HEADER -->
+  <header style="position:sticky; top:0; z-index:20; background:rgba(255,255,255,0.92); backdrop-filter:blur(8px); border-bottom:1px solid #EAEBED;">
+    <div style="max-width:1280px; margin:0 auto; padding:20px 40px 0;">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+        <div style="flex:none;">
+          <a href="index.html" style="display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 13px 0 10px; margin-bottom:12px; border:1px solid #DCDEE1; border-radius:8px; font-size:13px; font-weight:600; color:#181B1F; background:#fff; text-decoration:none;" style-hover="background:#F1F3F5; border-color:#2763AE;"><span class="ms" style="font-size:18px;">arrow_back</span>Início</a>
+          <div style="display:flex; align-items:center; gap:11px;">
+            <div style="width:32px; height:32px; border-radius:7px; background:#181B1F; color:#fff; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono'; font-weight:600; font-size:14px; letter-spacing:-0.03em; flex:none;">ES</div>
+            <div style="white-space:nowrap;">
+              <div style="font-weight:600; font-size:17px; letter-spacing:-0.015em;">Biblioteca de Carimbos</div>
+              <div style="font-family:'IBM Plex Mono'; font-size:11px; color:#6F7275; margin-top:1px;">ESDS · <span style="color:#2763AE;">{{ shownCount }}</span> de {{ totalCount }} carimbos · <a href="../en/biblioteca.html" style="color:#2763AE;">EN</a></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="display:flex; align-items:center; gap:7px; height:38px; padding:0 12px; border:1px solid #DCDEE1; border-radius:9px; background:#fff;">
+            <span class="ms" style="font-size:18px; color:#9A9DA0;">search</span>
+            <input value="{{ query }}" onInput="{{ onSearch }}" placeholder="Buscar carimbo ou ID…" style="border:none; outline:none; font-family:'IBM Plex Sans'; font-size:14px; width:200px; background:transparent; color:#181B1F;" />
+          </div>
+          <button onClick="{{ downloadAll }}" style="display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 15px; border:none; border-radius:9px; background:#181B1F; color:#fff; font-family:'IBM Plex Sans'; font-size:13px; font-weight:500; cursor:pointer;">
+            <span class="ms" style="font-size:17px;">download</span>{{ downloadLabel }}
+          </button>
+        </div>
+      </div>
+
+      <!-- FILTER ROW -->
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:16px 0;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <sc-for list="{{ filterChips }}" as="f" hint-placeholder-count="15">
+            <button onClick="{{ f.onClick }}" style="{{ f.style }}">
+              <span style="{{ f.dotStyle }}"></span>{{ f.label }}<span style="opacity:.55; font-family:'IBM Plex Mono'; font-size:11px;">{{ f.count }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0; text-transform:uppercase; letter-spacing:0.06em;">Formato</span>
+            <div style="display:flex; align-items:center; gap:4px; padding:3px; background:#F1F3F5; border-radius:8px;">
+              <sc-for list="{{ formatToggle }}" as="f" hint-placeholder-count="2">
+                <button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:4px; padding:3px; background:#F1F3F5; border-radius:8px;">
+            <sc-for list="{{ densityToggle }}" as="d" hint-placeholder-count="3">
+              <button onClick="{{ d.onClick }}" style="{{ d.style }}">{{ d.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- GRID -->
+  <main style="max-width:1280px; margin:0 auto; padding:28px 40px 100px;">
+    <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="text-align:center; padding:80px 0; color:#9A9DA0;">
+        <div class="ms" style="font-size:44px;">search_off</div>
+        <div style="margin-top:12px; font-size:15px;">Nenhum carimbo encontrado para "<strong style="color:#45484C;">{{ query }}</strong>".</div>
+      </div>
+    </sc-if>
+
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="6">
+      <section style="margin-bottom:40px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid #EAEBED;">
+          <span class="ms" style="font-size:20px; color:{{ g.base }};">{{ g.icon }}</span>
+          <h2 style="margin:0; font-size:16px; font-weight:600;">{{ g.name }}</h2>
+          <span style="font-family:'IBM Plex Mono'; font-size:11px; color:#9A9DA0;">{{ g.code }}</span>
+          <span style="margin-left:auto; font-family:'IBM Plex Mono'; font-size:11px; color:#9A9DA0;">{{ g.count }} carimbos</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(232px, 1fr)); gap:10px;">
+          <sc-for list="{{ g.items }}" as="s" hint-placeholder-count="8">
+            <div style="border:1px solid #EAEBED; border-radius:11px; padding:14px 14px 12px; display:flex; flex-direction:column; gap:12px; transition:border-color .12s;" style-hover="border-color:#CBD0D6;">
+              <div style="min-height:46px; display:flex; align-items:center;">
+                <div style="{{ s.stampStyle }}">
+                  <span class="ms" style="{{ s.iconStyle }}">{{ s.icon }}</span><span style="{{ s.labelStyle }}">{{ s.label }}</span>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <button onClick="{{ s.onCopy }}" title="Copiar ID" style="flex:1; min-width:0; display:flex; align-items:center; gap:6px; height:28px; padding:0 9px; border:1px solid #EAEBED; border-radius:7px; background:#F9FAFB; cursor:pointer; font-family:'IBM Plex Mono'; font-size:11.5px; color:#45484C; overflow:hidden;">
+                  <span class="ms" style="font-size:14px; color:#9A9DA0; flex:none;">{{ s.copyIcon }}</span>
+                  <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ s.id }}</span>
+                </button>
+                <button onClick="{{ s.onDownload }}" title="Baixar SVG" style="flex:none; width:28px; height:28px; display:flex; align-items:center; justify-content:center; border:1px solid #EAEBED; border-radius:7px; background:#F9FAFB; cursor:pointer; color:#45484C;" style-hover="background:#EEF0F2;">
+                  <span class="ms" style="font-size:15px;">download</span>
+                </button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-for>
+
+    <footer style="margin-top:48px; padding-top:28px; border-top:1px solid #EAEBED; display:flex; align-items:flex-start; gap:24px; flex-wrap:wrap; justify-content:space-between;">
+      <div style="max-width:60ch;">
+        <div style="display:flex; align-items:center; gap:9px; margin-bottom:10px;">
+          <span class="ms" style="font-size:18px; color:#00783A;">public</span>
+          <span style="font-size:13px; font-weight:600;">Carimbos de uso livre</span>
+        </div>
+        <p style="margin:0 0 12px; font-size:12.5px; line-height:1.6; color:#6F7275;">Parte do Editorial Stamps Design System — recurso público e gratuito para o mercado editorial brasileiro. Baixe em SVG (vetor) ou PNG transparente e importe no Adobe Acrobat, PDF-XChange, Figma ou Illustrator. Distribuído sob <strong style="color:#45484C;">CC BY 4.0</strong>; sem fins comerciais.</p>
+        <div style="font-size:12.5px; color:#6F7275;">Desenvolvido por <strong style="color:#181B1F;">Caroline Chiarelli</strong> · <a href="mailto:carolinechrlbr@gmail.com" style="color:#2763AE; font-weight:500;">carolinechrlbr@gmail.com</a> · <a href="https://www.linkedin.com/in/carolinechiarelli/" target="_blank" rel="noopener" style="color:#2763AE; font-weight:500;">LinkedIn</a></div>
+      </div>
+      <div style="font-family:'IBM Plex Mono'; font-size:11px; color:#9A9DA0; line-height:1.7;">
+        <div>ESDS · Biblioteca de Carimbos</div>
+        <div><span style="color:#2763AE;">{{ shownCount }}</span> de {{ totalCount }} carimbos</div>
+        <div>v1.0 · 2026 · C. Chiarelli</div>
+      </div>
+    </footer>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { query: '', discipline: 'ALL', density: 'default', format: 'svg', copied: null, busy: false };
+
+  componentDidMount() {
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load("500 16px 'Material Symbols Rounded'", 'spellcheck');
+      document.fonts.load("500 13px 'IBM Plex Sans'");
+      document.fonts.load("600 13px 'IBM Plex Sans'");
+    }
+  }
+
+  palette() {
+    return [
+      { code:'REV',  name:'Revisão Linguística', base:'#2763AE', surface:'#EAF4FF', surfaceStrong:'#D7EAFF', icon:'spellcheck' },
+      { code:'PREP', name:'Preparação de Texto', base:'#00729A', surface:'#E4F7FE', surfaceStrong:'#CCEFFB', icon:'edit_note' },
+      { code:'LAY',  name:'Diagramação',         base:'#007A74', surface:'#E4F9F7', surfaceStrong:'#CBF1EE', icon:'view_column' },
+      { code:'PRD',  name:'Produção Editorial',  base:'#5D54AC', surface:'#F1F2FF', surfaceStrong:'#E4E5FF', icon:'inventory_2' },
+      { code:'QA',   name:'QA Editorial',        base:'#8B438A', surface:'#FCEFFB', surfaceStrong:'#F7DFF6', icon:'fact_check' },
+      { code:'REF',  name:'Referências',         base:'#006AA7', surface:'#E7F6FF', surfaceStrong:'#D1ECFF', icon:'format_quote' },
+      { code:'IMG',  name:'Imagens',             base:'#007A54', surface:'#E6F9F1', surfaceStrong:'#CFF1E3', icon:'image' },
+      { code:'TAB',  name:'Tabelas',             base:'#2D7526', surface:'#ECF8EA', surfaceStrong:'#D9EFD7', icon:'table_rows' },
+      { code:'GRA',  name:'Gráficos',            base:'#7B6100', surface:'#F8F4E3', surfaceStrong:'#EFE8CB', icon:'bar_chart' },
+      { code:'A11Y', name:'Acessibilidade',      base:'#007787', surface:'#E3F8FA', surfaceStrong:'#CAF0F5', icon:'accessibility_new' },
+      { code:'APR',  name:'Aprovação',           base:'#00783A', surface:'#E9F8EC', surfaceStrong:'#D5F0DB', icon:'check_circle' },
+      { code:'PEND', name:'Pendências',          base:'#925100', surface:'#FDF1E4', surfaceStrong:'#FAE4CC', icon:'schedule' },
+      { code:'CRIT', name:'Erro Crítico',        base:'#A23D37', surface:'#FFEEEC', surfaceStrong:'#FFDEDA', icon:'error' },
+      { code:'PNLD', name:'PNLD',                base:'#754BA0', surface:'#F7F0FF', surfaceStrong:'#EEE2FE', icon:'school' },
+    ];
+  }
+
+  catMap() { const m = {}; this.palette().forEach(p => m[p.code] = p); return m; }
+
+  // raw stamp definitions: [label, icon, severity?]  severity defaults per discipline
+  rawData() {
+    return {
+      REV: [['Ortografia','spellcheck'],['Crase','spellcheck'],['Concordância','rule'],['Regência','rule'],['Pontuação','more_horiz'],['Acentuação','format_size'],['Repetição','content_copy'],['Coesão','link'],['Ambiguidade','help_outline'],['Vírgula','priority_high'],['Hífen','remove'],['Plural','filter_none'],['Verbo','bolt'],['Pleonasmo','unfold_less'],['Gerundismo','schedule'],['Colocação pronominal','swap_horiz'],['Maiúscula/minúscula','text_fields'],['Estrangeirismo','translate'],['Tempo verbal','schedule'],['Voz passiva','swap_horiz'],['Paralelismo','compare_arrows'],['Cacófato','hearing'],['Solecismo','rule'],['Barbarismo','translate'],['Neologismo','new_releases'],['Redundância','content_copy'],['Anacoluto','link_off'],['Conjugação','bolt'],['Preposição','link'],['Artigo','text_fields'],['Coerência','account_tree'],['Vício de linguagem','warning'],['Numeral','pin'],['Sílaba','straighten']],
+      PREP: [['Padronizar','straighten'],['Itálico','format_italic'],['Versalete','text_format'],['Numeral por extenso','pin'],['Sigla','abc'],['Abreviatura','short_text'],['Aspas','format_quote'],['Travessão','horizontal_rule'],['Caixa alta','keyboard_capslock'],['Negrito','format_bold'],['Espaço duplo','space_bar'],['Reticências','more_horiz'],['Parêntese','code'],['Colchete','code'],['Asterisco','star'],['Símbolo','functions'],['Unidade de medida','straighten'],['Data por extenso','calendar_month'],['Maiúscula inicial','text_fields'],['Citação em bloco','format_quote'],['Epígrafe','format_quote'],['Sublinhado','format_underlined']],
+      LAY: [['Viúva','vertical_align_top'],['Órfã','vertical_align_bottom'],['Rio','water'],['Entrelinha','format_line_spacing'],['Hifenização','wrap_text'],['Grid','grid_on'],['Espaçamento','space_bar'],['Kerning','compare_arrows'],['Quebra de linha','keyboard_return'],['Alinhamento','format_align_left'],['Margem','crop_din'],['Coluna','view_column'],['Página em branco','insert_page_break','crit'],['Fólio','tag'],['Linha solta','vertical_align_bottom'],['Mancha gráfica','crop_din'],['Cabeço','vertical_align_top'],['Pé de página','vertical_align_bottom'],['Capitular','text_fields'],['Recuo','format_indent_increase'],['Fonte trocada','font_download'],['Título cortado','content_cut','crit'],['Imagem deslocada','image'],['Nota deslocada','sticky_note_2'],['Espaço entre parágrafos','format_line_spacing'],['Quebra de página','insert_page_break'],['Tabela cortada','table_rows','crit'],['Justificação','format_align_justify']],
+      PRD: [['Aguardando autor','hourglass_empty','pend'],['Enviar à gráfica','local_shipping'],['Fechado','lock'],['2ª prova','filter_2'],['3ª prova','filter_3'],['Aprovado p/ impressão','print','apr'],['Liberação','lock_open'],['Prova final','task_alt'],['Original','description'],['Cronograma','calendar_month'],['Aguardando arte','brush','pend'],['Aguardando revisão','rate_review','pend'],['Em diagramação','view_column'],['Pronto p/ prova','task_alt'],['Boneco','menu_book'],['Ozalide','layers'],['PDF final','picture_as_pdf'],['Ficha catalográfica','library_books'],['Colofão','auto_stories'],['ISBN','tag'],['Aguardando licença','key','pend'],['Em produção','precision_manufacturing']],
+      QA: [['Duplicidade','fact_check'],['Numeração','format_list_numbered'],['Sumário','toc'],['Fólio incorreto','tag','crit'],['Referência cruzada','swap_calls'],['Índice','menu_book'],['Paginação','auto_stories'],['Consistência','done_all'],['Checklist','checklist'],['Versão','history'],['Link quebrado','link_off','crit'],['Legenda trocada','swap_horiz','crit'],['Numeração de figura','image'],['Numeração de tabela','table_rows'],['Cabeçalho repetido','vertical_align_top'],['Margem inconsistente','crop_din'],['Estilo inconsistente','style'],['Falta de página','remove_circle','crit'],['Página repetida','content_copy','crit'],['Sumário desatualizado','toc']],
+      REF: [['Citação faltante','format_quote','crit'],['Normalizar ABNT','rule_folder'],['Nota de rodapé','superscript'],['URL morta','link_off','crit'],['Bibliografia','menu_book'],['Fonte','source'],['DOI','tag'],['Apud','format_quote'],['Ibidem','repeat'],['Citação direta','format_quote'],['Citação indireta','format_quote'],['et al.','group'],['Op. cit.','repeat'],['Fonte incompleta','source','crit'],['Ano faltante','calendar_month'],['Página faltante','description'],['Editora faltante','business'],['Referência duplicada','content_copy'],['Acesso em','schedule']],
+      IMG: [['Resolução baixa','blur_on','crit'],['Legenda','closed_caption'],['Crédito','copyright'],['Sangria','crop'],['Alt-text','image_search'],['Cor CMYK','palette'],['Posição','place'],['Recorte','content_cut'],['Direitos','verified_user'],['Imagem pixelada','blur_on','crit'],['Falta de fonte','broken_image','crit'],['Imagem espelhada','flip'],['Contraste da imagem','contrast'],['Tamanho da imagem','photo_size_select_large'],['Formato do arquivo','image'],['Imagem cortada','crop'],["Marca d'água",'branding_watermark'],['Cor fora do perfil','palette','crit'],['Qualidade','high_quality']],
+      TAB: [['Alinhar coluna','format_align_center'],['Cabeçalho','table_rows'],['Mesclar célula','call_merge'],['Borda','border_all'],['Nota de tabela','sticky_note_2'],['Largura','width_normal'],['Numeração','pin'],['Total incorreto','functions','crit'],['Coluna vazia','view_column'],['Casas decimais','pin'],['Unidade na tabela','straighten'],['Linha de grade','grid_on'],['Tabela longa','table_rows'],['Rodapé de tabela','sticky_note_2'],['Alinhamento numérico','format_align_right'],['Célula vazia','crop_din']],
+      GRA: [['Eixo ilegível','show_chart','crit'],['Fonte dos dados','dataset'],['Cor inacessível','invert_colors','crit'],['Legenda','legend_toggle'],['Escala','straighten'],['Rótulo','label'],['Unidade','square_foot'],['Eixo sem zero','show_chart','crit'],['Proporção distorcida','aspect_ratio','crit'],['Legenda faltante','legend_toggle'],['Título do gráfico','title'],['Casas decimais','pin'],['Grade excessiva','grid_on'],['3D desnecessário','view_in_ar'],['Fonte pequena','format_size'],['Cor monocromática','palette']],
+      A11Y: [['Contraste baixo','contrast','crit'],['Alt-text ausente','image_not_supported','crit'],['Ordem de leitura','reorder'],['Tag PDF','sell'],['Idioma','language'],['Título','title'],['Marcador','bookmark'],['Foco visível','center_focus_strong'],['Texto em imagem','image','crit'],['Hierarquia de títulos','format_size'],['Tabela sem cabeçalho','table_rows','crit'],['Link sem descrição','link'],['Lista mal estruturada','format_list_bulleted'],['Cor como única info','invert_colors','crit'],['Texto justificado','format_align_justify'],['Fonte pequena','text_decrease'],['Legenda de áudio','closed_caption'],['Navegação por teclado','keyboard']],
+      APR: [['OK','check'],['Aprovado final','verified'],['Revisado','done'],['Visto','visibility'],['Conferido','done_all'],['Liberado','lock_open'],['Aprovado c/ ressalvas','rule'],['Aprovado autor','how_to_reg'],['Aprovado editor','edit_note'],['Pronto p/ produção','precision_manufacturing'],['Validado','verified'],['Conforme','thumb_up'],['Recebido','inbox'],['Sem alterações','block']],
+      PEND: [['Aguardando','hourglass_top'],['Revisar depois','update'],['Dúvida','help'],['Verificar','search'],['Consultar autor','contact_mail'],['Em análise','pending'],['Aguardando imagem','image'],['Aguardando dados','dataset'],['Aguardando licença','key'],['Reler','replay'],['Confirmar fonte','source'],['Decisão editorial','gavel'],['Aguardando aprovação','approval'],['Em espera','pause_circle']],
+      CRIT: [['Erro grave','error'],['Conteúdo faltante','report_problem'],['Página em branco','insert_page_break'],['Questão legal','gavel'],['Plágio','plagiarism'],['Dado incorreto','dangerous'],['Direito autoral','copyright'],['Difamação','gavel'],['Informação falsa','report'],['Erro factual','dangerous'],['Inconsistência grave','error'],['Falta de crédito obrigatório','label_off'],['Conteúdo ofensivo','flag'],['Censura','visibility_off']],
+      PNLD: [['Habilidade','school'],['Objeto de conhecimento','psychology'],['BNCC','menu_book'],['Componente curricular','category'],['Unidade temática','workspaces'],['Competência','emoji_objects'],['Adequação','rule'],['Erro conceitual','error','crit'],['Objeto educacional','school'],['Atividade inadequada','assignment_late','crit'],['Conteúdo desatualizado','update','crit'],['Estereótipo','groups','crit'],['Linguagem inadequada','record_voice_over'],['Falta de diversidade','diversity_3'],['Erro de gabarito','quiz','crit'],['Imagem inadequada','image'],['Faixa etária','child_care'],['Campo de experiência','explore']],
+    };
+  }
+
+  // default severity per discipline
+  defaultSeverity(code) {
+    if (code === 'CRIT') return 'crit';
+    if (code === 'PEND') return 'pend';
+    if (code === 'APR') return 'apr';
+    return 'normal';
+  }
+
+  asciiId(label) {
+    // strip accents, remove non-alnum, PascalCase
+    const clean = label.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const parts = clean.split(/[^A-Za-z0-9]+/).filter(Boolean);
+    return parts.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('');
+  }
+
+  allStamps() {
+    if (this._all) return this._all;
+    const raw = this.rawData();
+    const out = [];
+    Object.keys(raw).forEach(code => {
+      raw[code].forEach(row => {
+        const [label, icon, sevOverride] = row;
+        const severity = sevOverride || this.defaultSeverity(code);
+        out.push({ code, label, icon, severity, id: code + '_' + this.asciiId(label) });
+      });
+    });
+    this._all = out;
+    return out;
+  }
+
+  density() {
+    return {
+      compact:  { h:22, fs:11, icon:13, padX:8,  gap:5, radius:5 },
+      default:  { h:28, fs:13, icon:16, padX:10, gap:6, radius:6 },
+      expanded: { h:36, fs:14, icon:19, padX:13, gap:8, radius:7 },
+    }[this.state.density];
+  }
+
+  // visual treatment by severity
+  treatment(stamp, cm) {
+    const c = cm[stamp.code];
+    const s = stamp.severity;
+    if (s === 'crit' || s === 'apr') {
+      return { bg: c.base, fg: '#fff', border: c.base, dashed: false };
+    }
+    if (s === 'pend') {
+      return { bg: c.surface, fg: c.base, border: c.base, dashed: true };
+    }
+    return { bg: c.surface, fg: c.base, border: c.base, dashed: false };
+  }
+
+  stampInlineStyle(stamp, cm) {
+    const d = this.density();
+    const t = this.treatment(stamp, cm);
+    return `display:inline-flex; align-items:center; gap:${d.gap}px; height:${d.h}px; padding:0 ${d.padX}px; border-radius:${d.radius}px; background:${t.bg}; color:${t.fg}; border:1.5px ${t.dashed ? 'dashed' : 'solid'} ${t.border}; font-size:${d.fs}px; font-weight:${t.fg === '#fff' ? 600 : 500}; max-width:100%; box-sizing:border-box;`;
+  }
+
+  svgFor(stamp, cm) {
+    const d = this.density();
+    const t = this.treatment(stamp, cm);
+    const H = d.h;
+    const iconBox = d.icon;
+    const labelW = Math.ceil(stamp.label.length * d.fs * 0.56);
+    const W = d.padX + iconBox + d.gap + labelW + d.padX;
+    const fw = t.fg === '#fff' ? 600 : 500;
+    const dash = t.dashed ? ` stroke-dasharray="4 3"` : '';
+    const cy = H / 2;
+    const iconX = d.padX;
+    const labelX = d.padX + iconBox + d.gap;
+    const baselineIcon = cy + iconBox * 0.36;
+    const baselineLabel = cy + d.fs * 0.35;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${stamp.label}">
+  <defs><style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Material+Symbols+Rounded:opsz,wght,FILL@20..48,400..700,0&amp;display=swap');
+    .lbl{font-family:'IBM Plex Sans',sans-serif;font-weight:${fw};}
+    .ico{font-family:'Material Symbols Rounded';font-weight:500;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';}
+  </style></defs>
+  <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="${d.radius - 0.75}" fill="${t.bg}" stroke="${t.border}" stroke-width="1.5"${dash}/>
+  <text class="ico" x="${iconX}" y="${baselineIcon}" font-size="${iconBox}" fill="${t.fg}">${stamp.icon}</text>
+  <text class="lbl" x="${labelX}" y="${baselineLabel}" font-size="${d.fs}" fill="${t.fg}">${this.xmlEsc(stamp.label)}</text>
+</svg>`;
+  }
+
+  xmlEsc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  // ---- PNG export (transparent, high-res) drawn directly on canvas ----
+  roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  canvasFor(stamp, cm, scale) {
+    const d = this.density();
+    const t = this.treatment(stamp, cm);
+    const H = d.h;
+    const measure = document.createElement('canvas').getContext('2d');
+    const iconFont = `500 ${d.icon}px 'Material Symbols Rounded'`;
+    const fw = t.fg === '#fff' ? 600 : 500;
+    const labelFont = `${fw} ${d.fs}px 'IBM Plex Sans'`;
+    measure.font = iconFont; const iw = measure.measureText(stamp.icon).width;
+    measure.font = labelFont; const lw = measure.measureText(stamp.label).width;
+    const W = Math.ceil(d.padX + iw + d.gap + lw + d.padX);
+
+    const cv = document.createElement('canvas');
+    cv.width = Math.ceil(W * scale); cv.height = Math.ceil(H * scale);
+    const ctx = cv.getContext('2d');
+    ctx.scale(scale, scale);
+    ctx.imageSmoothingEnabled = true;
+    // body
+    this.roundRectPath(ctx, 0.75, 0.75, W - 1.5, H - 1.5, d.radius - 0.75);
+    ctx.fillStyle = t.bg; ctx.fill();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = t.border;
+    if (t.dashed) ctx.setLineDash([4, 3]); else ctx.setLineDash([]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // icon
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillStyle = t.fg;
+    ctx.font = iconFont;
+    ctx.fillText(stamp.icon, d.padX, H / 2 + 0.5);
+    // label
+    ctx.font = labelFont;
+    ctx.fillText(stamp.label, d.padX + iw + d.gap, H / 2 + 0.5);
+    return cv;
+  }
+
+  pngBlob(stamp, cm, scale) {
+    return new Promise((resolve) => {
+      const cv = this.canvasFor(stamp, cm, scale || 4);
+      cv.toBlob((b) => resolve(b), 'image/png');
+    });
+  }
+
+  async ensureFonts() {
+    if (document.fonts && document.fonts.load) {
+      try {
+        await Promise.all([
+          document.fonts.load("500 16px 'Material Symbols Rounded'", 'spellcheck'),
+          document.fonts.load("500 13px 'IBM Plex Sans'"),
+          document.fonts.load("600 13px 'IBM Plex Sans'"),
+        ]);
+        await document.fonts.ready;
+      } catch (e) {}
+    }
+  }
+
+  triggerDownload(filename, text, mime) {
+    const blob = new Blob([text], { type: mime || 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+  }
+
+  downloadBlob(filename, blob) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+  }
+
+  pdfBlob(stamp, cm) {
+    const scale = 4;
+    const cv = this.canvasFor(stamp, cm, scale);
+    const W = cv.width / scale, H = cv.height / scale;
+    const dataURL = cv.toDataURL('image/png');
+    const { jsPDF } = window.jspdf;
+    const orient = W >= H ? 'l' : 'p';
+    const doc = new jsPDF({ unit: 'pt', format: [W, H], orientation: orient });
+    const pw = doc.internal.pageSize.getWidth();
+    const ph = doc.internal.pageSize.getHeight();
+    doc.addImage(dataURL, 'PNG', 0, 0, pw, ph);
+    return doc.output('blob');
+  }
+
+  onSearch = (e) => { this.setState({ query: e.target.value }); };
+  setDiscipline = (code) => { this.setState({ discipline: code }); };
+  setDensity = (d) => { this.setState({ density: d }); };
+  setFormat = (f) => { this.setState({ format: f }); };
+
+  copyId = (id) => {
+    const done = () => { this.setState({ copied: id }); setTimeout(() => { if (this.state.copied === id) this.setState({ copied: null }); }, 1200); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(id).then(done).catch(done); }
+    else { done(); }
+  };
+
+  downloadOne = (stamp) => {
+    const cm = this.catMap();
+    const f = this.state.format;
+    if (f === 'svg') { this.triggerDownload(stamp.id + '.svg', this.svgFor(stamp, cm), 'image/svg+xml'); return; }
+    this.ensureFonts().then(() => {
+      if (f === 'pdf') { this.downloadBlob(stamp.id + '.pdf', this.pdfBlob(stamp, cm)); }
+      else { this.pngBlob(stamp, cm, 4).then((blob) => this.downloadBlob(stamp.id + '.png', blob)); }
+    });
+  };
+
+  downloadAll = async () => {
+    if (this.state.busy) return;
+    const cm = this.catMap();
+    const list = this.filtered();
+    const fmt = this.state.format;
+    if (!window.JSZip) { if (list[0]) this.downloadOne(list[0]); return; }
+    this.setState({ busy: true });
+    try {
+      if (fmt !== 'svg') await this.ensureFonts();
+      const zip = new JSZip();
+      const byCode = {};
+      list.forEach(s => { (byCode[s.code] = byCode[s.code] || []).push(s); });
+      for (const code of Object.keys(byCode)) {
+        const folder = zip.folder(code);
+        for (const s of byCode[code]) {
+          if (fmt === 'png') {
+            const blob = await this.pngBlob(s, cm, 4);
+            folder.file(s.id + '.png', blob);
+          } else if (fmt === 'pdf') {
+            folder.file(s.id + '.pdf', this.pdfBlob(s, cm));
+          } else {
+            folder.file(s.id + '.svg', this.svgFor(s, cm));
+          }
+        }
+      }
+      zip.file('index.json', JSON.stringify(list.map(s => ({ id: s.id, discipline: s.code, label: s.label, icon: s.icon, severity: s.severity })), null, 2));
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `ESDS-carimbos-${fmt}.zip`;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+    } finally {
+      this.setState({ busy: false });
+    }
+  };
+
+  filtered() {
+    const q = this.state.query.trim().toLowerCase();
+    const disc = this.state.discipline;
+    return this.allStamps().filter(s => {
+      if (disc !== 'ALL' && s.code !== disc) return false;
+      if (q && !(s.label.toLowerCase().includes(q) || s.id.toLowerCase().includes(q) || s.code.toLowerCase().includes(q))) return false;
+      return true;
+    });
+  }
+
+  renderVals() {
+    const pal = this.palette();
+    const cm = this.catMap();
+    const all = this.allStamps();
+    const list = this.filtered();
+    const disc = this.state.discipline;
+
+    // filter chips
+    const counts = {};
+    all.forEach(s => { counts[s.code] = (counts[s.code] || 0) + 1; });
+    const chipBase = (active, color) => `display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 11px; border-radius:8px; border:1px solid ${active ? color : '#E4E6E8'}; background:${active ? color : '#fff'}; color:${active ? '#fff' : '#45484C'}; font-family:'IBM Plex Sans'; font-size:12.5px; font-weight:500; cursor:pointer;`;
+    const filterChips = [{ code:'ALL', name:'Todos', base:'#181B1F', count: all.length }].concat(pal.map(p => ({ code:p.code, name:p.name, base:p.base, count: counts[p.code] || 0 }))).map(c => {
+      const active = disc === c.code;
+      return {
+        label: c.name, count: c.count,
+        style: chipBase(active, c.base),
+        dotStyle: c.code === 'ALL' ? 'display:none;' : `width:6px; height:6px; border-radius:50%; background:${active ? '#fff' : c.base}; flex:none;`,
+        onClick: () => this.setDiscipline(c.code),
+      };
+    });
+
+    // density toggle
+    const densBtn = (active) => `height:28px; padding:0 12px; border:none; border-radius:6px; background:${active ? '#fff' : 'transparent'}; color:${active ? '#181B1F' : '#6F7275'}; font-family:'IBM Plex Sans'; font-size:12.5px; font-weight:${active ? 600 : 500}; cursor:pointer; box-shadow:${active ? '0 1px 2px rgba(0,0,0,.08)' : 'none'};`;
+    const densityToggle = [['compact','Compacto'],['default','Padrão'],['expanded','Expandido']].map(([k,label]) => ({
+      label, style: densBtn(this.state.density === k), onClick: () => this.setDensity(k),
+    }));
+
+    const formatToggle = [['svg','SVG'],['png','PNG'],['pdf','PDF']].map(([k,label]) => ({
+      label, style: densBtn(this.state.format === k), onClick: () => this.setFormat(k),
+    }));
+
+    // groups by discipline (only those present in list)
+    const order = pal.map(p => p.code);
+    const byCode = {};
+    list.forEach(s => { (byCode[s.code] = byCode[s.code] || []).push(s); });
+    const groups = order.filter(code => byCode[code]).map(code => {
+      const c = cm[code];
+      return {
+        code, name: c.name, icon: c.icon, base: c.base, count: byCode[code].length,
+        items: byCode[code].map(s => ({
+          id: s.id, label: s.label, icon: s.icon,
+          stampStyle: this.stampInlineStyle(s, cm),
+          iconStyle: `font-size:${this.density().icon}px; flex:none;`,
+          labelStyle: `overflow:hidden; text-overflow:ellipsis; white-space:nowrap;`,
+          copyIcon: this.state.copied === s.id ? 'check' : 'content_copy',
+          onCopy: () => this.copyId(s.id),
+          onDownload: () => this.downloadOne(s),
+        })),
+      };
+    });
+
+    return {
+      query: this.state.query,
+      shownCount: list.length,
+      totalCount: all.length,
+      onSearch: this.onSearch,
+      downloadAll: this.downloadAll,
+      downloadLabel: this.state.busy ? 'Gerando…' : ((disc === 'ALL' ? 'Baixar todos' : 'Baixar disciplina') + ' .' + this.state.format),
+      filterChips,
+      densityToggle,
+      formatToggle,
+      groups,
+      isEmpty: list.length === 0,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..48,400..700,0&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; -webkit-font-smoothing: antialiased; }
+  ::selection { background: #D7EAFF; }
+  .ms { font-family: 'Material Symbols Rounded'; font-weight: 500; line-height: 1; white-space: nowrap; -webkit-font-feature-settings: 'liga'; }
+  a { text-decoration: none; color: inherit; }
+  .card:hover { border-color: #2763AE !important; transform: translateY(-2px); }
+  .card { transition: border-color .15s, transform .15s; }
+</style>
+</helmet>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#181B1F"/><rect x="30" y="34" width="40" height="32" rx="6" fill="none" stroke="#fff" stroke-width="4"/><text x="50" y="56" font-family="monospace" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">ES</text></svg></template>
+<div style="min-height:100vh; background:#fff; color:#181B1F; font-family:'IBM Plex Sans',sans-serif;">
+
+  <div style="max-width:1000px; margin:0 auto; padding:0 40px;">
+
+    <!-- top bar -->
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:24px 0; border-bottom:1px solid #EAEBED;">
+      <div style="display:flex; align-items:center; gap:11px;">
+        <div style="width:32px; height:32px; border-radius:7px; background:#181B1F; color:#fff; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono'; font-weight:600; font-size:14px; letter-spacing:-0.03em;">ES</div>
+        <span style="font-weight:600; font-size:15px; letter-spacing:-0.01em;">Editorial Stamps Design System</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div style="display:flex; align-items:center; gap:2px; font-family:'IBM Plex Mono'; font-size:12px;">
+          <span style="padding:4px 8px; border-radius:6px; background:#181B1F; color:#fff; font-weight:600;">PT</span>
+          <a href="../en/index.html" style="padding:4px 8px; border-radius:6px; color:#6F7275;">EN</a>
+        </div>
+        <div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 11px; border-radius:7px; background:#E9F8EC; color:#00783A; font-size:12px; font-weight:600;">
+          <span class="ms" style="font-size:15px;">public</span>Recurso público · gratuito
+        </div>
+      </div>
+    </div>
+
+    <!-- hero -->
+    <section style="padding:80px 0 64px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#2763AE; margin-bottom:22px;">Carimbos editoriais para revisão de PDF</div>
+      <h1 style="margin:0; font-size:52px; line-height:1.04; font-weight:600; letter-spacing:-0.03em; max-width:16ch;">Um padrão aberto para a revisão editorial brasileira.</h1>
+      <p style="margin:26px 0 0; font-size:19px; line-height:1.6; color:#45484C; max-width:60ch;">Centenas de carimbos consistentes para Adobe Acrobat, PDF-XChange, Figma e Illustrator. Feito para revisores, copidesques, diagramadores, QA e equipes do PNLD — e doado ao mercado, sem custo.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:36px;">
+        <a href="biblioteca.html" style="display:inline-flex; align-items:center; gap:9px; height:48px; padding:0 22px; border-radius:11px; background:#181B1F; color:#fff; font-size:15px; font-weight:500;">
+          <span class="ms" style="font-size:20px;">grid_view</span>Abrir biblioteca de carimbos
+        </a>
+        <a href="sistema.html" style="display:inline-flex; align-items:center; gap:9px; height:48px; padding:0 22px; border-radius:11px; border:1px solid #DCDEE1; color:#181B1F; font-size:15px; font-weight:500;">
+          <span class="ms" style="font-size:20px;">menu_book</span>Ver o design system
+        </a>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:40px;">
+        <sc-for list="{{ sampleStamps }}" as="s" hint-placeholder-count="7">
+          <span style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 11px; border-radius:6px; border:1.5px solid {{ s.base }}; background:{{ s.surface }}; color:{{ s.base }}; font-size:13px; font-weight:500;"><span class="ms" style="font-size:16px;">{{ s.icon }}</span>{{ s.label }}</span>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- two doors -->
+    <section style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; padding-bottom:56px;">
+      <a href="biblioteca.html" class="card" style="border:1px solid #EAEBED; border-radius:14px; padding:28px;">
+        <span class="ms" style="font-size:26px; color:#2763AE;">grid_view</span>
+        <h3 style="margin:16px 0 8px; font-size:18px; font-weight:600;">Biblioteca de Carimbos</h3>
+        <p style="margin:0 0 14px; font-size:14px; line-height:1.6; color:#45484C;">Navegue, busque e filtre 270+ carimbos em 14 disciplinas. Baixe em SVG ou PNG transparente, individualmente ou em lote (.zip).</p>
+        <span style="display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:500; color:#2763AE;">Abrir <span class="ms" style="font-size:16px;">arrow_forward</span></span>
+      </a>
+      <a href="sistema.html" class="card" style="border:1px solid #EAEBED; border-radius:14px; padding:28px;">
+        <span class="ms" style="font-size:26px; color:#754BA0;">menu_book</span>
+        <h3 style="margin:16px 0 8px; font-size:18px; font-weight:600;">Design System (ESDS)</h3>
+        <p style="margin:0 0 14px; font-size:14px; line-height:1.6; color:#45484C;">Princípios, paleta, tipografia, tokens, anatomia, estados e nomenclatura. A base que mantém centenas de carimbos consistentes.</p>
+        <span style="display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:500; color:#754BA0;">Abrir <span class="ms" style="font-size:16px;">arrow_forward</span></span>
+      </a>
+    </section>
+
+    <!-- how to use -->
+    <section style="padding-bottom:56px;">
+      <h2 style="margin:0 0 24px; font-size:24px; font-weight:600; letter-spacing:-0.02em;">Como usar em 3 passos</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px; background:#EAEBED; border:1px solid #EAEBED; border-radius:14px; overflow:hidden;">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+          <div style="background:#fff; padding:26px 24px;">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+              <div style="width:28px; height:28px; border-radius:8px; background:#F1F2F3; color:#181B1F; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono'; font-weight:600; font-size:13px;">{{ st.n }}</div>
+              <span class="ms" style="font-size:20px; color:#2763AE;">{{ st.icon }}</span>
+            </div>
+            <h3 style="margin:0 0 7px; font-size:15px; font-weight:600;">{{ st.title }}</h3>
+            <p style="margin:0; font-size:13px; line-height:1.6; color:#6F7275;">{{ st.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- credit -->
+    <div style="padding:30px 0; border-top:1px solid #EAEBED; display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+      <div style="width:46px; height:46px; border-radius:50%; background:#181B1F; color:#fff; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono'; font-weight:600; font-size:16px; letter-spacing:-0.02em; flex:none;">CC</div>
+      <div style="flex:1; min-width:220px;">
+        <div style="font-size:11px; font-family:'IBM Plex Mono'; text-transform:uppercase; letter-spacing:0.08em; color:#9A9DA0; margin-bottom:3px;">Desenvolvido por</div>
+        <div style="font-size:17px; font-weight:600; letter-spacing:-0.01em;">Caroline Chiarelli</div>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:6px;">
+          <a href="mailto:carolinechrlbr@gmail.com" style="display:inline-flex; align-items:center; gap:5px; font-size:13px; color:#2763AE; font-weight:500;"><span class="ms" style="font-size:16px;">mail</span>carolinechrlbr@gmail.com</a>
+          <a href="https://www.linkedin.com/in/carolinechiarelli/" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:5px; font-size:13px; color:#2763AE; font-weight:500;"><span class="ms" style="font-size:16px;">link</span>LinkedIn</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- license -->
+    <footer style="padding:30px 0 72px; border-top:1px solid #EAEBED; display:flex; align-items:flex-start; gap:24px; flex-wrap:wrap; justify-content:space-between;">
+      <div style="max-width:56ch;">
+        <div style="display:flex; align-items:center; gap:9px; margin-bottom:10px;">
+          <span class="ms" style="font-size:18px; color:#00783A;">volunteer_activism</span>
+          <span style="font-size:13px; font-weight:600;">Livre para todos</span>
+        </div>
+        <p style="margin:0; font-size:12.5px; line-height:1.6; color:#6F7275;">Sem custo, sem cadastro, sem fins comerciais. Documentação e carimbos sob <strong style="color:#45484C;">CC BY 4.0</strong> — use, adapte e redistribua com atribuição. Tipografia <strong style="color:#45484C;">IBM Plex</strong> (SIL OFL); ícones <strong style="color:#45484C;">Material Symbols</strong> (Apache 2.0).</p>
+      </div>
+      <div style="font-family:'IBM Plex Mono'; font-size:11px; color:#9A9DA0; line-height:1.7;">
+        <div>ESDS · v1.0 · 2026</div>
+        <div>Caroline Chiarelli</div>
+        <div>Contribuições bem-vindas.</div>
+      </div>
+    </footer>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const sampleStamps = [
+      { label:'Crase', icon:'spellcheck', base:'#2763AE', surface:'#EAF4FF' },
+      { label:'Viúva', icon:'view_column', base:'#007A74', surface:'#E4F9F7' },
+      { label:'Duplicidade', icon:'fact_check', base:'#8B438A', surface:'#FCEFFB' },
+      { label:'Contraste baixo', icon:'contrast', base:'#007787', surface:'#E3F8FA' },
+      { label:'Aguardando autor', icon:'hourglass_empty', base:'#925100', surface:'#FDF1E4' },
+      { label:'Aprovado', icon:'check_circle', base:'#00783A', surface:'#E9F8EC' },
+      { label:'Habilidade', icon:'school', base:'#754BA0', surface:'#F7F0FF' },
+    ];
+    const steps = [
+      { n:'1', icon:'download', title:'Baixe o carimbo', body:'Na biblioteca, escolha SVG (vetor) ou PNG transparente. Baixe um carimbo ou a disciplina inteira em .zip.' },
+      { n:'2', icon:'approval', title:'Importe na ferramenta', body:'No Acrobat: Ferramentas ▸ Carimbo ▸ Carimbos personalizados ▸ Criar. PNG preserva a transparência sobre o PDF.' },
+      { n:'3', icon:'rate_review', title:'Revise com consistência', body:'Aplique o carimbo certo por disciplina e severidade. Cor, ícone e rótulo comunicam a marcação de imediato.' },
+    ];
+    return { sampleStamps, steps };
+  }
+}
+</script>
+</body>
+</html>

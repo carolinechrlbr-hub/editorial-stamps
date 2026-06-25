@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..48,400..700,0&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  ::selection { background: #D7EAFF; }
+  .esds-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+  .esds-scroll::-webkit-scrollbar-thumb { background: #DCDEE1; border-radius: 10px; border: 3px solid #fff; }
+  .ms { font-family: 'Material Symbols Rounded'; font-weight: 400; font-style: normal; line-height: 1; letter-spacing: normal; white-space: nowrap; direction: ltr; -webkit-font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+</style>
+</helmet>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#F7F0FF"/><circle cx="50" cy="42" r="13" fill="none" stroke="#754BA0" stroke-width="4"/><rect x="33" y="62" width="34" height="6" rx="3" fill="#754BA0"/><rect x="38" y="72" width="24" height="6" rx="3" fill="#754BA0"/></svg></template>
+<div style="display:flex; min-height:100vh; background:#fff; color:#181B1F; font-family:'IBM Plex Sans',system-ui,sans-serif;">
+
+  <aside class="esds-scroll" style="position:fixed; top:0; left:0; width:268px; height:100vh; overflow-y:auto; border-right:1px solid #EAEBED; background:#F9FAFB; padding:0; z-index:10;">
+    <div style="padding:20px 24px 20px; border-bottom:1px solid #EAEBED;">
+      <a href="index.html" style="display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 13px 0 10px; margin-bottom:16px; border:1px solid #DCDEE1; border-radius:8px; font-size:13px; font-weight:600; color:#181B1F; background:#fff; text-decoration:none;" style-hover="background:#EEF0F2; border-color:#2763AE;"><span class="ms" style="font-size:18px;">arrow_back</span>Início</a>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div style="width:34px; height:34px; border-radius:7px; background:#181B1F; color:#fff; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono'; font-weight:600; font-size:15px; letter-spacing:-0.03em;">ES</div>
+        <div>
+          <div style="font-weight:600; font-size:14px; letter-spacing:-0.01em;">ESDS</div>
+          <div style="font-size:11px; color:#6F7275; font-family:'IBM Plex Mono';">v1.0 · aberto</div>
+        </div>
+      </div>
+      <p style="margin:14px 0 0; font-size:11.5px; line-height:1.5; color:#6F7275;">Editorial Stamps Design System — biblioteca de carimbos para revisão de PDF. <a href="../en/sistema.html" style="color:#2763AE;">English →</a></p>
+    </div>
+    <nav data-esds-nav="1" style="padding:14px 14px 60px;">
+      <div style="margin-bottom:16px;">
+        <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #9A9DA0; padding: 6px 10px; position: relative">Fundamentos<svg width="160" height="80" viewBox="0 0 160 80" style="position: absolute; left: 103px; top: 5px; width: 160px; height: 80px; overflow: visible; fill: none; stroke: #8a8378; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round"></svg></div>
+        <a href="#sec-overview" data-link="sec-overview" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Visão geral</a>
+        <a href="#sec-principles" data-link="sec-principles" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Princípios</a>
+        <a href="#sec-identity" data-link="sec-identity" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Identidade visual</a>
+      </div>
+      <div style="margin-bottom:16px;">
+        <div style="font-size:10.5px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#9A9DA0; padding:6px 10px;">Estilo</div>
+        <a href="#sec-grid" data-link="sec-grid" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Grid &amp; espaçamento</a>
+        <a href="#sec-type" data-link="sec-type" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Tipografia</a>
+        <a href="#sec-color" data-link="sec-color" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Sistema de cores</a>
+        <a href="#sec-icons" data-link="sec-icons" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Ícones</a>
+      </div>
+      <div style="margin-bottom:16px;">
+        <div style="font-size:10.5px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#9A9DA0; padding:6px 10px;">Componentes</div>
+        <a href="#sec-components" data-link="sec-components" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Biblioteca</a>
+        <a href="#sec-anatomy" data-link="sec-anatomy" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Anatomia</a>
+        <a href="#sec-states" data-link="sec-states" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Estados</a>
+        <a href="#sec-naming" data-link="sec-naming" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Nomenclatura</a>
+      </div>
+      <div style="margin-bottom:16px;">
+        <div style="font-size:10.5px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#9A9DA0; padding:6px 10px;">Sistema</div>
+        <a href="#sec-tokens" data-link="sec-tokens" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Design tokens</a>
+        <a href="#sec-categories" data-link="sec-categories" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Categorias</a>
+        <a href="#sec-a11y" data-link="sec-a11y" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Acessibilidade</a>
+        <a href="#sec-export" data-link="sec-export" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Exportação</a>
+        <a href="#sec-scale" data-link="sec-scale" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Escalabilidade</a>
+        <a href="#sec-roadmap" data-link="sec-roadmap" style="display:flex; align-items:center; gap:9px; padding:7px 10px; border-radius:6px; font-size:13px; text-decoration:none; color:#45484C; font-weight:450;"><span style="width:5px; height:5px; border-radius:50%; background:transparent; flex:none;"></span>Roadmap</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main style="margin-left:268px; flex:1; min-width:0;">
+
+    <!-- HERO / OVERVIEW -->
+    <section id="sec-overview" style="padding:88px 64px 72px; border-bottom:1px solid #EAEBED; max-width:1100px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#2763AE; margin-bottom:20px;">Design System · Documentação</div>
+      <h1 style="margin:0; font-size:46px; line-height:1.05; font-weight:600; letter-spacing:-0.025em; max-width:18ch;">Carimbos editoriais como um sistema, não como ícones soltos.</h1>
+      <p style="margin:24px 0 0; font-size:18px; line-height:1.6; color:#45484C; max-width:64ch;">O ESDS é a base visual e técnica para produzir centenas de carimbos de revisão de PDF — Adobe Acrobat, PDF-XChange e Figma — mantendo legibilidade, hierarquia e consistência absoluta entre disciplinas, equipes e escalas.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:32px;">
+        <sc-for list="{{ heroStamps }}" as="s" hint-placeholder-count="6">
+          <div style="display:inline-flex; align-items:center; gap:7px; height:30px; padding:0 12px; border-radius:7px; border:1.5px solid {{ s.base }}; background:{{ s.surface }}; color:{{ s.base }}; font-size:13px; font-weight:500;">
+            <span class="ms" style="font-size:17px;">{{ s.icon }}</span>{{ s.label }}
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:1px; margin-top:48px; background:#EAEBED; border:1px solid #EAEBED; border-radius:10px; overflow:hidden;">
+        <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
+          <div style="background:#fff; padding:22px 20px;">
+            <div style="font-size:30px; font-weight:600; letter-spacing:-0.02em;">{{ st.value }}</div>
+            <div style="font-size:12.5px; color:#6F7275; margin-top:4px;">{{ st.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- PRINCÍPIOS -->
+    <section id="sec-principles" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1100px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">01 · Fundamentos</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Princípios de design</h2>
+      <p style="margin:16px 0 40px; font-size:16px; line-height:1.6; color:#45484C; max-width:62ch;">Sete princípios governam toda decisão do ESDS. Em caso de conflito, prevalece a ordem em que aparecem — legibilidade vence estética, sempre.</p>
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:#EAEBED; border:1px solid #EAEBED; border-radius:12px; overflow:hidden;">
+        <sc-for list="{{ principles }}" as="p" hint-placeholder-count="7">
+          <div style="background:#fff; padding:26px 26px 28px;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+              <span class="ms" style="font-size:22px; color:{{ p.color }};">{{ p.icon }}</span>
+              <span style="font-family:'IBM Plex Mono'; font-size:11px; color:#9A9DA0;">{{ p.num }}</span>
+            </div>
+            <h3 style="margin:0 0 8px; font-size:18px; font-weight:600; letter-spacing:-0.01em;">{{ p.title }}</h3>
+            <p style="margin:0; font-size:14px; line-height:1.6; color:#45484C;">{{ p.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- IDENTIDADE VISUAL -->
+    <section id="sec-identity" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1100px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">02 · Fundamentos</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Identidade visual</h2>
+      <p style="margin:16px 0 40px; font-size:16px; line-height:1.6; color:#45484C; max-width:62ch;">Linguagem profissional, limpa e contemporânea. O carimbo é uma <em>etiqueta de software</em>, não um selo de borracha decorativo. Forma geométrica, peso de tinta controlado, zero ornamento.</p>
+
+      <div style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start;">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <sc-for list="{{ identityRows }}" as="r" hint-placeholder-count="6">
+            <div style="display:grid; grid-template-columns:140px 1fr; gap:18px; padding:14px 0; border-bottom:1px solid #EAEBED;">
+              <div style="font-size:13px; font-weight:600; color:#181B1F;">{{ r.k }}</div>
+              <div style="font-size:13.5px; line-height:1.55; color:#45484C;">{{ r.v }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="border:1px solid #EAEBED; border-radius:12px; padding:28px; background:#F9FAFB;">
+          <div style="font-family:'IBM Plex Mono'; font-size:11px; color:#9A9DA0; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:18px;">Faça / Não faça</div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <div style="display:inline-flex; align-items:center; gap:7px; height:28px; padding:0 11px; border-radius:6px; border:1.5px solid #2763AE; background:#EAF4FF; color:#2763AE; font-size:13px; font-weight:500;"><span class="ms" style="font-size:16px;">spellcheck</span>Ortografia</div>
+            <span class="ms" style="font-size:18px; color:#00783A;">check_circle</span>
+          </div>
+          <p style="margin:0 0 22px; font-size:12px; color:#6F7275; line-height:1.5;">Borda fina, fundo em tinta clara, rótulo curto. Forma retangular com cantos suaves.</p>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <div style="display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 14px; border-radius:18px; border:3px solid #A23D37; background:linear-gradient(180deg,#fff,#ffd9d4); color:#A23D37; font-size:13px; font-weight:700; box-shadow:0 4px 10px rgba(0,0,0,.2); text-shadow:0 1px 0 #fff;">⚠ ORTOGRAFIA!!</div>
+            <span class="ms" style="font-size:18px; color:#A23D37;">cancel</span>
+          </div>
+          <p style="margin:0; font-size:12px; color:#6F7275; line-height:1.5;">Sombra pesada, gradiente, borda grossa, caixa alta agressiva, emoji. Aparência infantil — proibido.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID -->
+    <section id="sec-grid" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1100px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">03 · Estilo</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Grid &amp; espaçamento</h2>
+      <p style="margin:16px 0 40px; font-size:16px; line-height:1.6; color:#45484C; max-width:62ch;">Base de <strong>4&nbsp;px</strong>. Todo padding, altura e gap deriva da escala. Carimbos vivem em um espaço de pixel inteiro para nitidez em qualquer zoom de PDF.</p>
+
+      <h3 style="margin:0 0 16px; font-size:15px; font-weight:600;">Escala de espaçamento</h3>
+      <div style="display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap; margin-bottom:44px;">
+        <sc-for list="{{ spacing }}" as="sp" hint-placeholder-count="9">
+          <div style="text-align:center;">
+            <div style="width:{{ sp.px }}; height:40px; background:#D7EAFF; border:1px solid #2763AE; border-radius:3px;"></div>
+            <div style="font-family:'IBM Plex Mono'; font-size:11px; color:#45484C; margin-top:7px;">{{ sp.token }}</div>
+            <div style="font-family:'IBM Plex Mono'; font-size:10px; color:#9A9DA0;">{{ sp.px }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px;">
+        <div style="min-width:0;">
+          <h3 style="margin:0 0 16px; font-size:15px; font-weight:600;">Raio dos cantos</h3>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <sc-for list="{{ radii }}" as="rd" hint-placeholder-count="5">
+              <div style="display:flex; align-items:center; gap:16px;">
+                <div style="width:56px; height:40px; background:#EAF4FF; border:1.5px solid #2763AE; border-radius:{{ rd.px }};"></div>
+                <div style="font-family:'IBM Plex Mono'; font-size:12px; color:#181B1F; width:120px;">{{ rd.token }}</div>
+                <div style="font-family:'IBM Plex Mono'; font-size:12px; color:#6F7275;">{{ rd.px }}</div>
+                <div style="font-size:12px; color:#6F7275;">{{ rd.use }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="min-width:0;">
+          <h3 style="margin:0 0 16px; font-size:15px; font-weight:600;">Regras dimensionais</h3>
+          <pre style="margin:0; font-family:'IBM Plex Mono'; font-size:12px; line-height:1.7; color:#45484C; background:#F9FAFB; border:1px solid #EAEBED; border-radius:10px; padding:18px 20px; overflow-x:auto;">altura · compacto      22 px
+altura · padrão        28 px
+altura · expandido     ≥ 40 px (auto)
+padding horizontal     10 px  (compacto 8)
+gap ícone↔texto         6 px
+largura mínima         64 px
+largura máxima        280 px  (rótulo trunca …)
+alvo de clique        ≥ 24 px (web ≥ 44)
+alinhamento           grade de 4 px / pixel inteiro</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIPOGRAFIA -->
+    <section id="sec-type" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1100px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">04 · Estilo</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Tipografia</h2>
+      <p style="margin:16px 0 36px; font-size:16px; line-height:1.6; color:#45484C; max-width:62ch;"><strong>IBM Plex Sans</strong> para rótulos e interface — neutra, alta legibilidade em corpo pequeno, licença gratuita (SIL OFL). <strong>IBM Plex Mono</strong> para códigos, tokens e metadados.</p>
+
+      <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; margin-bottom:40px;">
+        <div style="border:1px solid #EAEBED; border-radius:12px; padding:28px;">
+          <div style="font-family:'IBM Plex Mono'; font-size:11px; color:#9A9DA0; text-transform:uppercase; letter-spacing:0.08em;">Rótulo / Interface</div>
+          <div style="font-size:46px; font-weight:600; letter-spacing:-0.02em; margin:10px 0 4px;">IBM Plex Sans</div>
+          <div style="font-size:14px; color:#6F7275;">Regular 400 · Medium 500 · SemiBold 600 · Bold 700</div>
+        </div>
+        <div style="border:1px solid #EAEBED; border-radius:12px; padding:28px;">
+          <div style="font-family:'IBM Plex Mono'; font-size:11px; color:#9A9DA0; text-transform:uppercase; letter-spacing:0.08em;">Código / Token</div>
+          <div style="font-family:'IBM Plex Mono'; font-size:42px; font-weight:500; letter-spacing:-0.01em; margin:10px 0 4px;">REV_Crase</div>
+          <div style="font-size:14px; color:#6F7275;">Regular 400 · Medium 500 · SemiBold 600</div>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 16px; font-size:15px; font-weight:600;">Escala tipográfica</h3>
+      <div style="border:1px solid #EAEBED; border-radius:12px; overflow:hidden;">
+        <div style="display:grid; grid-template-columns:120px 70px 70px 1fr; gap:0; padding:10px 22px; background:#F9FAFB; border-bottom:1px solid #EAEBED; font-family:'IBM Plex Mono'; font-size:11px; color:#9A9DA0; text-transform:uppercase; letter-spacing:0.06em;">
+          <div>Token</div><div>Tam.</div><div>Altura</div><div>Uso</div>
+        </div>
+        <sc-for list="{{ typeScale }}" as="t" hint-placeholder-count="7">
+          <div style="display:grid; grid-template-columns:120px 70px 70px 1fr; gap:0; padding:14px 22px; border-bottom:1px solid #EAEBED; align-items:baseline;">
+            <div style="font-family:'IBM Plex Mono'; font-size:12px; color:#2763AE;">{{ t.token }}</div>
+            <div style="font-family:'IBM Plex Mono'; font-size:12px; color:#6F7275;">{{ t.size }}</div>
+            <div style="font-family:'IBM Plex Mono'; font-size:12px; color:#6F7275;">{{ t.lh }}</div>
+            <div style="font-size:{{ t.size }}; font-weight:{{ t.weight }}; letter-spacing:-0.01em; line-height:1.2; color:#181B1F;">{{ t.sample }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:14px; margin-top:24px;">
+        <sc-for list="{{ typeRules }}" as="tr" hint-placeholder-count="3">
+          <div style="background:#F9FAFB; border:1px solid #EAEBED; border-radius:10px; padding:16px 18px;">
+            <div style="font-size:13px; font-weight:600; margin-bottom:5px;">{{ tr.k }}</div>
+            <div style="font-size:12.5px; color:#6F7275; line-height:1.55;">{{ tr.v }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- SISTEMA DE CORES -->
+    <section id="sec-color" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1180px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">05 · Estilo · núcleo do sistema</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Sistema de cores</h2>
+      <p style="margin:16px 0 14px; font-size:16px; line-height:1.6; color:#45484C; max-width:64ch;">Cada disciplina editorial recebe <strong>um matiz único</strong>, todos construídos em OKLCH com luminosidade <code style="font-family:'IBM Plex Mono'; font-size:13px;">L 0.50</code> e croma <code style="font-family:'IBM Plex Mono'; font-size:13px;">C 0.135</code> fixos — variando apenas o ângulo de matiz. Resultado: 14 cores perceptualmente equilibradas, sem nenhuma gritar mais alto que a outra, todas aprovadas em <strong>WCAG&nbsp;AA</strong>.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin:22px 0 36px;">
+        <div style="font-family:'IBM Plex Mono'; font-size:12px; color:#45484C; background:#F9FAFB; border:1px solid #EAEBED; border-radius:7px; padding:8px 12px;">Cor = disciplina</div>
+        <div style="font-family:'IBM Plex Mono'; font-size:12px; color:#45484C; background:#F9FAFB; border:1px solid #EAEBED; border-radius:7px; padding:8px 12px;">Tint = fundo (–95% croma)</div>
+        <div style="font-family:'IBM Plex Mono'; font-size:12px; color:#45484C; background:#F9FAFB; border:1px solid #EAEBED; border-radius:7px; padding:8px 12px;">Base = borda + ícone + texto</div>
+        <div style="font-family:'IBM Plex Mono'; font-size:12px; color:#45484C; background:#F9FAFB; border:1px solid #EAEBED; border-radius:7px; padding:8px 12px;">Semânticos: 🟢 APR · 🟠 PEND · 🔴 CRIT</div>
+      </div>
+
+      <!-- Roda de matiz -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:14px; margin-bottom:40px;">
+        <sc-for list="{{ palette }}" as="c" hint-placeholder-count="14">
+          <div style="border:1px solid #EAEBED; border-radius:12px; overflow:hidden; background:#fff;">
+            <div style="height:74px; background:{{ c.base }}; position:relative;">
+              <div style="position:absolute; left:10px; top:9px; font-family:'IBM Plex Mono'; font-size:11px; font-weight:600; color:#fff; opacity:.95;">{{ c.code }}</div>
+              <div style="position:absolute; right:9px; bottom:8px; width:26px; height:26px; border-radius:50%; background:{{ c.surface }}; display:flex; align-items:center; justify-content:center;"><span class="ms" style="font-size:16px; color:{{ c.base }};">{{ c.icon }}</span></div>
+            </div>
+            <div style="padding:10px 11px 12px;">
+              <div style="font-size:12px; font-weight:600; line-height:1.25; min-height:30px;">{{ c.name }}</div>
+              <div style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#6F7275; margin-top:4px;">{{ c.base }}</div>
+              <div style="display:flex; align-items:center; gap:5px; margin-top:7px;">
+                <span class="ms" style="font-size:13px; color:#00783A;">check_circle</span>
+                <span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#45484C;">{{ c.cW }}:1 AA</span>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- Tabela de especificação -->
+      <h3 style="margin:0 0 16px; font-size:15px; font-weight:600;">Especificação completa</h3>
+      <div style="border:1px solid #EAEBED; border-radius:12px; overflow:hidden; overflow-x:auto;">
+        <div style="display:grid; grid-template-columns:46px 1.4fr 96px 130px 90px 1.2fr; min-width:760px; padding:11px 18px; background:#F9FAFB; border-bottom:1px solid #EAEBED; font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0; text-transform:uppercase; letter-spacing:0.05em;">
+          <div>Cor</div><div>Disciplina</div><div>HEX</div><div>RGB</div><div>Contraste</div><div>Amostra sobre branco</div>
+        </div>
+        <sc-for list="{{ palette }}" as="c" hint-placeholder-count="14">
+          <div style="display:grid; grid-template-columns:46px 1.4fr 96px 130px 90px 1.2fr; min-width:760px; padding:12px 18px; border-bottom:1px solid #EAEBED; align-items:center;">
+            <div style="width:24px; height:24px; border-radius:5px; background:{{ c.base }};"></div>
+            <div><div style="font-size:13px; font-weight:600;">{{ c.name }}</div><div style="font-family:'IBM Plex Mono'; font-size:11px; color:#9A9DA0;">{{ c.code }}</div></div>
+            <div style="font-family:'IBM Plex Mono'; font-size:12px; color:#45484C;">{{ c.base }}</div>
+            <div style="font-family:'IBM Plex Mono'; font-size:11.5px; color:#6F7275;">{{ c.rgb }}</div>
+            <div style="font-family:'IBM Plex Mono'; font-size:11.5px; color:#00783A;">{{ c.cW }}:1</div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <div style="display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 9px; border-radius:6px; border:1.5px solid {{ c.base }}; background:{{ c.surface }}; color:{{ c.base }}; font-size:12px; font-weight:500;"><span class="ms" style="font-size:14px;">{{ c.icon }}</span>{{ c.code }}</div>
+              <div style="display:inline-flex; align-items:center; height:26px; padding:0 9px; border-radius:6px; background:{{ c.base }}; color:#fff; font-size:12px; font-weight:500;">{{ c.code }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin:18px 0 0; font-size:13px; color:#6F7275; line-height:1.6; max-width:70ch;">Contraste medido entre a cor base e o branco puro (#FFFFFF). Todos os 14 matizes superam 5,2:1 sobre branco e 4,7:1 sobre o próprio tint — acima do piso AA de 4,5:1 para texto normal. Sobre fundo colorido (carimbo crítico sólido), o texto inverte para branco, mantendo ≥ 5,2:1.</p>
+    </section>
+
+    <!-- ÍCONES -->
+    <section id="sec-icons" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1100px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">06 · Estilo</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Sistema de ícones</h2>
+      <p style="margin:16px 0 36px; font-size:16px; line-height:1.6; color:#45484C; max-width:64ch;">Biblioteca adotada: <strong>Material Symbols Rounded</strong>. Cobertura ampla (2.500+ glifos), eixo variável de peso e preenchimento, licença Apache 2.0 e geometria arredondada coerente com o raio dos carimbos. Alternativas avaliadas: Lucide (mais leve, menor cobertura) e Phosphor (mais expressivo, menos neutro).</p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:24px; margin-bottom:36px;">
+        <div style="border:1px solid #EAEBED; border-radius:12px; padding:26px;">
+          <h3 style="margin:0 0 18px; font-size:15px; font-weight:600;">Parâmetros</h3>
+          <div style="display:flex; flex-direction:column; gap:0;">
+            <sc-for list="{{ iconSpecs }}" as="i" hint-placeholder-count="5">
+              <div style="display:grid; grid-template-columns:130px 1fr; gap:14px; padding:11px 0; border-bottom:1px solid #EAEBED;">
+                <div style="font-size:13px; font-weight:600;">{{ i.k }}</div>
+                <div style="font-family:'IBM Plex Mono'; font-size:12.5px; color:#45484C;">{{ i.v }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="border:1px solid #EAEBED; border-radius:12px; padding:26px;">
+          <h3 style="margin:0 0 18px; font-size:15px; font-weight:600;">Tamanhos de óptica</h3>
+          <div style="display:flex; align-items:flex-end; gap:28px;">
+            <div style="text-align:center;"><span class="ms" style="font-size:14px; color:#2763AE;">spellcheck</span><div style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#6F7275; margin-top:8px;">14 · compacto</div></div>
+            <div style="text-align:center;"><span class="ms" style="font-size:16px; color:#2763AE;">spellcheck</span><div style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#6F7275; margin-top:8px;">16 · padrão</div></div>
+            <div style="text-align:center;"><span class="ms" style="font-size:20px; color:#2763AE;">spellcheck</span><div style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#6F7275; margin-top:8px;">20 · expandido</div></div>
+            <div style="text-align:center;"><span class="ms" style="font-size:24px; color:#2763AE;">spellcheck</span><div style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#6F7275; margin-top:8px;">24 · selo</div></div>
+          </div>
+          <p style="margin:24px 0 0; font-size:12.5px; color:#6F7275; line-height:1.55;">Peso do glifo acompanha o peso do rótulo (500). Espaço ícone↔texto fixo em <strong>6&nbsp;px</strong>. Ícone sempre à esquerda do rótulo, centralizado na altura da caixa.</p>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 16px; font-size:15px; font-weight:600;">Glifo canônico por disciplina</h3>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(116px, 1fr)); gap:12px;">
+        <sc-for list="{{ palette }}" as="c" hint-placeholder-count="14">
+          <div style="border:1px solid #EAEBED; border-radius:10px; padding:16px 10px; text-align:center;">
+            <span class="ms" style="font-size:26px; color:{{ c.base }};">{{ c.icon }}</span>
+            <div style="font-family:'IBM Plex Mono'; font-size:10px; color:#6F7275; margin-top:10px;">{{ c.icon }}</div>
+            <div style="font-family:'IBM Plex Mono'; font-size:10px; color:#9A9DA0; margin-top:2px;">{{ c.code }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- BIBLIOTECA DE COMPONENTES -->
+    <section id="sec-components" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1180px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">07 · Componentes</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Biblioteca de componentes</h2>
+      <p style="margin:16px 0 40px; font-size:16px; line-height:1.6; color:#45484C; max-width:64ch;">Doze arquétipos. Todo carimbo da biblioteca — atual ou futuro — é uma instância de um destes, herdando cor por disciplina e forma por arquétipo.</p>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#EAEBED; border:1px solid #EAEBED; border-radius:12px; overflow:hidden;">
+
+        <div style="background:#fff; padding:24px 22px 26px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><h3 style="margin:0; font-size:15px; font-weight:600;">Carimbo padrão</h3><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">stamp-default</span></div>
+          <div style="min-height:54px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:6px; border:1.5px solid #2763AE; background:#EAF4FF; color:#2763AE; font-size:13px; font-weight:500;"><span class="ms" style="font-size:16px;">spellcheck</span>Ortografia</div></div>
+          <p style="margin:0; font-size:12.5px; line-height:1.55; color:#6F7275;">Ícone + rótulo, borda + tint. O default de 90% dos casos de revisão.</p>
+        </div>
+
+        <div style="background:#fff; padding:24px 22px 26px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><h3 style="margin:0; font-size:15px; font-weight:600;">Carimbo compacto</h3><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">stamp-compact</span></div>
+          <div style="min-height:54px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:5px; height:22px; padding:0 8px; border-radius:5px; border:1.5px solid #007A74; background:#E4F9F7; color:#007A74; font-size:11px; font-weight:500;"><span class="ms" style="font-size:13px;">view_column</span>Viúva</div></div>
+          <p style="margin:0; font-size:12.5px; line-height:1.55; color:#6F7275;">Densidade alta para margens estreitas e marcação em volume.</p>
+        </div>
+
+        <div style="background:#fff; padding:24px 22px 26px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><h3 style="margin:0; font-size:15px; font-weight:600;">Carimbo expandido</h3><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">stamp-expanded</span></div>
+          <div style="min-height:54px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:flex-start; gap:9px; padding:9px 12px; border-radius:8px; border:1.5px solid #006AA7; background:#E7F6FF; color:#006AA7; max-width:230px;"><span class="ms" style="font-size:18px; margin-top:1px;">format_quote</span><span><span style="font-size:13px; font-weight:600; display:block;">Citação faltante</span><span style="font-size:11.5px; color:#3f6f96; line-height:1.4; display:block; margin-top:2px;">Incluir fonte conforme ABNT.</span></span></div></div>
+          <p style="margin:0; font-size:12.5px; line-height:1.55; color:#6F7275;">Rótulo + nota descritiva. Para instruções que não cabem em um rótulo.</p>
+        </div>
+
+        <div style="background:#fff; padding:24px 22px 26px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><h3 style="margin:0; font-size:15px; font-weight:600;">Carimbo crítico</h3><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">stamp-critical</span></div>
+          <div style="min-height:54px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 11px; border-radius:6px; background:#A23D37; color:#fff; font-size:13px; font-weight:600;"><span class="ms" style="font-size:16px;">error</span>Erro grave</div></div>
+          <p style="margin:0; font-size:12.5px; line-height:1.55; color:#6F7275;">Fundo sólido invertido. Máxima saliência para bloqueios.</p>
+        </div>
+
+        <div style="background:#fff; padding:24px 22px 26px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><h3 style="margin:0; font-size:15px; font-weight:600;">Carimbo informativo</h3><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">stamp-info</span></div>
+          <div style="min-height:54px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:6px; border:1.5px solid #DCDEE1; background:#F9FAFB; color:#45484C; font-size:13px; font-weight:500;"><span class="ms" style="font-size:16px; color:#6F7275;">info</span>Nota ao autor</div></div>
+          <p style="margin:0; font-size:12.5px; line-height:1.55; color:#6F7275;">Neutro, sem disciplina. Comentário que não exige ação.</p>
+        </div>
+
+        <div style="background:#fff; padding:24px 22px 26px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><h3 style="margin:0; font-size:15px; font-weight:600;">Carimbo de aprovação</h3><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">stamp-approve</span></div>
+          <div style="min-height:54px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 11px; border-radius:6px; background:#00783A; color:#fff; font-size:13px; font-weight:600;"><span class="ms" style="font-size:16px;">check_circle</span>Aprovado</div></div>
+          <p style="margin:0; font-size:12.5px; line-height:1.55; color:#6F7275;">Verde semântico sólido. Estado terminal positivo.</p>
+        </div>
+
+        <div style="background:#fff; padding:24px 22px 26px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><h3 style="margin:0; font-size:15px; font-weight:600;">Carimbo de pendência</h3><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">stamp-pending</span></div>
+          <div style="min-height:54px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:6px; border:1.5px dashed #925100; background:#FDF1E4; color:#925100; font-size:13px; font-weight:500;"><span class="ms" style="font-size:16px;">schedule</span>Aguardando autor</div></div>
+          <p style="margin:0; font-size:12.5px; line-height:1.55; color:#6F7275;">Borda tracejada = espera. Resolve para aprovação ou erro.</p>
+        </div>
+
+        <div style="background:#fff; padding:24px 22px 26px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><h3 style="margin:0; font-size:15px; font-weight:600;">Tag</h3><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">tag</span></div>
+          <div style="min-height:54px; display:flex; align-items:center; gap:8px;"><span style="display:inline-flex; align-items:center; height:20px; padding:0 8px; border-radius:4px; background:#EAF4FF; color:#2763AE; font-size:11px; font-weight:500;">cap. 3</span><span style="display:inline-flex; align-items:center; height:20px; padding:0 8px; border-radius:4px; background:#F1F2FF; color:#5D54AC; font-size:11px; font-weight:500;">2ª prova</span></div>
+          <p style="margin:0; font-size:12.5px; line-height:1.55; color:#6F7275;">Metadado textual sem ícone. Agrupa e filtra.</p>
+        </div>
+
+        <div style="background:#fff; padding:24px 22px 26px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><h3 style="margin:0; font-size:15px; font-weight:600;">Badge</h3><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">badge</span></div>
+          <div style="min-height:54px; display:flex; align-items:center; gap:10px;"><span style="display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 6px; border-radius:10px; background:#A23D37; color:#fff; font-size:11px; font-weight:600;">7</span><span style="display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 6px; border-radius:10px; background:#925100; color:#fff; font-size:11px; font-weight:600;">12</span></div>
+          <p style="margin:0; font-size:12.5px; line-height:1.55; color:#6F7275;">Contador numérico. Volume de ocorrências por disciplina.</p>
+        </div>
+
+        <div style="background:#fff; padding:24px 22px 26px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><h3 style="margin:0; font-size:15px; font-weight:600;">Indicador</h3><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">indicator</span></div>
+          <div style="min-height:54px; display:flex; align-items:center; gap:12px;"><span style="width:9px; height:9px; border-radius:50%; background:#A23D37;"></span><span style="width:9px; height:9px; border-radius:50%; background:#925100;"></span><span style="width:9px; height:9px; border-radius:50%; background:#00783A;"></span></div>
+          <p style="margin:0; font-size:12.5px; line-height:1.55; color:#6F7275;">Ponto de status mínimo. Sinaliza presença sem ocupar espaço.</p>
+        </div>
+
+        <div style="background:#fff; padding:24px 22px 26px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><h3 style="margin:0; font-size:15px; font-weight:600;">Selo</h3><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">seal</span></div>
+          <div style="min-height:54px; display:flex; align-items:center;"><div style="width:50px; height:50px; border-radius:50%; border:2px solid #00783A; background:#E9F8EC; color:#00783A; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;"><span class="ms" style="font-size:18px;">check</span><span style="font-size:8px; font-weight:700; letter-spacing:0.04em;">OK</span></div></div>
+          <p style="margin:0; font-size:12.5px; line-height:1.55; color:#6F7275;">Carimbo redondo de fechamento. Aprovação final de prova.</p>
+        </div>
+
+        <div style="background:#fff; padding:24px 22px 26px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><h3 style="margin:0; font-size:15px; font-weight:600;">Etiqueta</h3><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">label</span></div>
+          <div style="min-height:54px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:stretch; border-radius:6px; overflow:hidden; border:1.5px solid #754BA0;"><span style="display:flex; align-items:center; background:#754BA0; color:#fff; font-family:'IBM Plex Mono'; font-size:11px; font-weight:600; padding:0 8px;">PNLD</span><span style="display:flex; align-items:center; background:#F7F0FF; color:#754BA0; font-size:12px; font-weight:500; padding:0 10px;">Habilidade EF67LP08</span></div></div>
+          <p style="margin:0; font-size:12.5px; line-height:1.55; color:#6F7275;">Código + valor. Para classificações estruturadas (BNCC, PNLD).</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ANATOMIA -->
+    <section id="sec-anatomy" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1100px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">08 · Componentes</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Anatomia</h2>
+      <p style="margin:16px 0 40px; font-size:16px; line-height:1.6; color:#45484C; max-width:62ch;">Estrutura do carimbo padrão. Cada medida deriva de um token — nada é arbitrário.</p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:36px; align-items:center;">
+        <div style="background:#F9FAFB; border:1px solid #EAEBED; border-radius:12px; padding:48px 40px; display:flex; align-items:center; justify-content:center;">
+          <div style="position:relative;">
+            <div style="position:absolute; inset:-26px -10px; border:1px dashed #C2DAF9; border-radius:10px;"></div>
+            <div style="position:absolute; left:50%; top:-44px; transform:translateX(-50%); font-family:'IBM Plex Mono'; font-size:10px; color:#9A9DA0;">área de clique ≥ 24px</div>
+            <div style="display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 14px; border-radius:8px; border:2px solid #2763AE; background:#EAF4FF; color:#2763AE; font-size:18px; font-weight:500;">
+              <span class="ms" style="font-size:22px;">spellcheck</span>Ortografia
+            </div>
+          </div>
+        </div>
+        <div>
+          <pre style="margin:0; font-family:'IBM Plex Mono'; font-size:12px; line-height:1.85; color:#45484C; white-space:pre; overflow-x:auto;">┌─────────────────────────────────┐ ← 1 borda 1.5px (base)
+│ ◐  Ortografia                   │   2 fundo · tint da cor
+│ ▲   ▲                           │
+└─────────────────────────────────┘
+  └6┘ └── rótulo (label) ──┘
+  3     4
+└10┘                       └10┘     5 padding-x
+
+1 · borda      border-1.5 / cor base
+2 · fundo      surface (tint)
+3 · ícone      16px · gap 6px
+4 · rótulo     label 13/500 · trunca …
+5 · padding    10px horizontal
+altura 28 · raio 6 · min-w 64 · max-w 280</pre>
+        </div>
+      </div>
+
+      <h3 style="margin:48px 0 16px; font-size:15px; font-weight:600;">Variação por densidade</h3>
+      <div style="display:flex; align-items:center; gap:32px; flex-wrap:wrap; background:#F9FAFB; border:1px solid #EAEBED; border-radius:12px; padding:28px 32px;">
+        <div style="text-align:center;">
+          <div style="display:inline-flex; align-items:center; gap:5px; height:22px; padding:0 8px; border-radius:5px; border:1.5px solid #8B438A; background:#FCEFFB; color:#8B438A; font-size:11px; font-weight:500;"><span class="ms" style="font-size:13px;">fact_check</span>Dup.</div>
+          <div style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#6F7275; margin-top:10px;">compacto · 22px</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:6px; border:1.5px solid #8B438A; background:#FCEFFB; color:#8B438A; font-size:13px; font-weight:500;"><span class="ms" style="font-size:16px;">fact_check</span>Duplicidade</div>
+          <div style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#6F7275; margin-top:10px;">padrão · 28px</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="display:inline-flex; align-items:flex-start; gap:9px; padding:9px 12px; border-radius:8px; border:1.5px solid #8B438A; background:#FCEFFB; color:#8B438A; max-width:240px; text-align:left;"><span class="ms" style="font-size:18px; margin-top:1px;">fact_check</span><span><span style="font-size:13px; font-weight:600; display:block;">Duplicidade</span><span style="font-size:11.5px; color:#7a4f79; line-height:1.4; display:block; margin-top:2px;">Parágrafo repetido nas pp. 42 e 47.</span></span></div>
+          <div style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#6F7275; margin-top:10px;">expandido · auto</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTADOS -->
+    <section id="sec-states" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1100px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">09 · Componentes</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Estados</h2>
+      <p style="margin:16px 0 36px; font-size:16px; line-height:1.6; color:#45484C; max-width:62ch;">Em PDF estático o carimbo é fixo; em UI web ele ganha interação. Toda transição usa o token de movimento <code style="font-family:'IBM Plex Mono'; font-size:13px;">motion-fast</code> (120&nbsp;ms).</p>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px;">
+
+        <div style="border:1px solid #EAEBED; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:13px; font-weight:600;">Normal</span><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">default</span></div>
+          <div style="min-height:34px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:6px; border:1.5px solid #2763AE; background:#EAF4FF; color:#2763AE; font-size:13px; font-weight:500;"><span class="ms" style="font-size:16px;">spellcheck</span>Ortografia</div></div>
+          <div style="font-size:12px; color:#6F7275; line-height:1.5;">Repouso. Borda 1.5px, fundo tint, opacidade 100%.</div>
+        </div>
+
+        <div style="border:1px solid #EAEBED; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:13px; font-weight:600;">Hover</span><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">hover</span></div>
+          <div style="min-height:34px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:6px; border:1.5px solid #2763AE; background:#D7EAFF; color:#2763AE; font-size:13px; font-weight:500;"><span class="ms" style="font-size:16px;">spellcheck</span>Ortografia</div></div>
+          <div style="font-size:12px; color:#6F7275; line-height:1.5;">Fundo escurece para o tint forte. Cursor pointer.</div>
+        </div>
+
+        <div style="border:1px solid #EAEBED; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:13px; font-weight:600;">Pressed</span><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">pressed</span></div>
+          <div style="min-height:34px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:6px; border:1.5px solid #1B4E8E; background:#1B4E8E; color:#fff; font-size:13px; font-weight:500; transform:scale(0.97);"><span class="ms" style="font-size:16px;">spellcheck</span>Ortografia</div></div>
+          <div style="font-size:12px; color:#6F7275; line-height:1.5;">Inverte para sólido, escala 0.97. Feedback tátil.</div>
+        </div>
+
+        <div style="border:1px solid #EAEBED; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:13px; font-weight:600;">Selected</span><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">selected</span></div>
+          <div style="min-height:34px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:6px; border:1.5px solid #2763AE; background:#EAF4FF; color:#2763AE; font-size:13px; font-weight:500; box-shadow:0 0 0 3px rgba(39,99,174,.28);"><span class="ms" style="font-size:16px;">spellcheck</span>Ortografia</div></div>
+          <div style="font-size:12px; color:#6F7275; line-height:1.5;">Anel de foco 3px. Carimbo ativo na paleta.</div>
+        </div>
+
+        <div style="border:1px solid #EAEBED; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:13px; font-weight:600;">Disabled</span><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">disabled</span></div>
+          <div style="min-height:34px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:6px; border:1.5px solid #DCDEE1; background:#F9FAFB; color:#9A9DA0; font-size:13px; font-weight:500; opacity:.6;"><span class="ms" style="font-size:16px;">spellcheck</span>Ortografia</div></div>
+          <div style="font-size:12px; color:#6F7275; line-height:1.5;">Dessaturado, opacidade 60%. Sem interação.</div>
+        </div>
+
+        <div style="border:1px solid #EAEBED; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:13px; font-weight:600;">Success</span><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">success</span></div>
+          <div style="min-height:34px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:6px; border:1.5px solid #00783A; background:#E9F8EC; color:#00783A; font-size:13px; font-weight:500;"><span class="ms" style="font-size:16px;">check_circle</span>Corrigido</div></div>
+          <div style="font-size:12px; color:#6F7275; line-height:1.5;">Verde semântico. A marcação foi atendida.</div>
+        </div>
+
+        <div style="border:1px solid #EAEBED; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:13px; font-weight:600;">Warning</span><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">warning</span></div>
+          <div style="min-height:34px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:6px; border:1.5px dashed #925100; background:#FDF1E4; color:#925100; font-size:13px; font-weight:500;"><span class="ms" style="font-size:16px;">schedule</span>Pendente</div></div>
+          <div style="font-size:12px; color:#6F7275; line-height:1.5;">Âmbar tracejado. Aguarda decisão ou autor.</div>
+        </div>
+
+        <div style="border:1px solid #EAEBED; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:13px; font-weight:600;">Critical</span><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">critical</span></div>
+          <div style="min-height:34px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 11px; border-radius:6px; background:#A23D37; color:#fff; font-size:13px; font-weight:600;"><span class="ms" style="font-size:16px;">error</span>Bloqueio</div></div>
+          <div style="font-size:12px; color:#6F7275; line-height:1.5;">Sólido vermelho. Impede o fechamento da prova.</div>
+        </div>
+
+        <div style="border:1px solid #EAEBED; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:13px; font-weight:600;">Resolved</span><span style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0;">resolved</span></div>
+          <div style="min-height:34px; display:flex; align-items:center;"><div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:6px; border:1.5px solid #DCDEE1; background:#fff; color:#9A9DA0; font-size:13px; font-weight:500; text-decoration:line-through;"><span class="ms" style="font-size:16px;">check</span>Ortografia</div></div>
+          <div style="font-size:12px; color:#6F7275; line-height:1.5;">Riscado e esmaecido. Resolvido, mantido no histórico.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NOMENCLATURA -->
+    <section id="sec-naming" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1100px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">10 · Componentes</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Convenção de nomenclatura</h2>
+      <p style="margin:16px 0 32px; font-size:16px; line-height:1.6; color:#45484C; max-width:62ch;">Identificador único, estável e legível por máquina. Estrutura: <code style="font-family:'IBM Plex Mono'; font-size:13px; background:#F1F2FF; padding:2px 6px; border-radius:4px;">PREFIXO_NomeEmPascalCase</code>.</p>
+
+      <div style="background:#181B1F; border-radius:12px; padding:30px 34px; margin-bottom:30px; font-family:'IBM Plex Mono';">
+        <div style="display:flex; align-items:baseline; gap:2px; font-size:26px; font-weight:500; flex-wrap:wrap;">
+          <span style="color:#6FA8E8;">REV</span><span style="color:#6F7275;">_</span><span style="color:#fff;">Crase</span>
+        </div>
+        <div style="display:flex; gap:50px; margin-top:18px; font-size:11.5px; color:#9A9DA0;">
+          <div><span style="color:#6FA8E8;">REV</span> — prefixo da disciplina (3–4 letras, caixa alta)</div>
+          <div><span style="color:#fff;">Crase</span> — termo curto, PascalCase, sem acento no ID</div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:14px;">
+        <sc-for list="{{ namingExamples }}" as="n" hint-placeholder-count="8">
+          <div style="display:flex; align-items:center; gap:14px; border:1px solid #EAEBED; border-radius:10px; padding:13px 16px;">
+            <div style="display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 9px; border-radius:6px; border:1.5px solid {{ n.base }}; background:{{ n.surface }}; color:{{ n.base }}; font-size:12px; font-weight:500; flex:none;"><span class="ms" style="font-size:14px;">{{ n.icon }}</span>{{ n.label }}</div>
+            <code style="font-family:'IBM Plex Mono'; font-size:12.5px; color:#181B1F;">{{ n.id }}</code>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:24px; background:#F9FAFB; border:1px solid #EAEBED; border-radius:10px; padding:18px 22px;">
+        <div style="font-size:13px; font-weight:600; margin-bottom:8px;">Regras</div>
+        <ul style="margin:0; padding-left:18px; font-size:13px; line-height:1.7; color:#45484C;">
+          <li>Prefixo sempre em caixa alta; corresponde ao código de disciplina da paleta.</li>
+          <li>ID sem acentos, espaços ou hífens — o rótulo exibido pode tê-los (<code style="font-family:'IBM Plex Mono'; font-size:12px;">REV_Concordancia</code> → "Concordância").</li>
+          <li>Sufixo opcional de variante: <code style="font-family:'IBM Plex Mono'; font-size:12px;">_Critico</code>, <code style="font-family:'IBM Plex Mono'; font-size:12px;">_Compacto</code>.</li>
+          <li>Imutável após publicado — novos significados recebem novo ID, nunca reaproveitam.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DESIGN TOKENS -->
+    <section id="sec-tokens" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1100px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">11 · Sistema</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Design tokens</h2>
+      <p style="margin:16px 0 36px; font-size:16px; line-height:1.6; color:#45484C; max-width:64ch;">Fonte única da verdade. Tokens primitivos (cor crua, valor numérico) alimentam tokens semânticos (papel no sistema), que alimentam tokens de componente. Trocar uma camada propaga sem quebrar consistência.</p>
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:14px;">
+        <sc-for list="{{ tokenGroups }}" as="g" hint-placeholder-count="8">
+          <div style="border:1px solid #EAEBED; border-radius:12px; overflow:hidden;">
+            <div style="display:flex; align-items:center; gap:9px; padding:13px 18px; background:#F9FAFB; border-bottom:1px solid #EAEBED;">
+              <span class="ms" style="font-size:18px; color:#2763AE;">{{ g.icon }}</span>
+              <span style="font-size:13px; font-weight:600;">{{ g.title }}</span>
+            </div>
+            <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="4">
+              <div style="display:grid; grid-template-columns:1.4fr 1fr; gap:10px; padding:9px 18px; border-bottom:1px solid #F1F2F3;">
+                <code style="font-family:'IBM Plex Mono'; font-size:11.5px; color:#2763AE;">{{ r.k }}</code>
+                <code style="font-family:'IBM Plex Mono'; font-size:11.5px; color:#45484C; text-align:right;">{{ r.v }}</code>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- CATEGORIAS -->
+    <section id="sec-categories" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1180px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">12 · Sistema</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Arquitetura de categorias</h2>
+      <p style="margin:16px 0 40px; font-size:16px; line-height:1.6; color:#45484C; max-width:64ch;">A biblioteca se organiza em 14 disciplinas de primeiro nível, cada uma com famílias de carimbos. Um carimbo pertence a exatamente uma disciplina (sua cor) e pode receber tags transversais.</p>
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:14px;">
+        <sc-for list="{{ taxonomy }}" as="t" hint-placeholder-count="14">
+          <div style="border:1px solid #EAEBED; border-radius:12px; padding:20px 22px; border-left:3px solid {{ t.base }};">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+              <span class="ms" style="font-size:20px; color:{{ t.base }};">{{ t.icon }}</span>
+              <span style="font-size:15px; font-weight:600;">{{ t.name }}</span>
+              <span style="font-family:'IBM Plex Mono'; font-size:11px; color:#9A9DA0; margin-left:auto;">{{ t.code }}</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <sc-for list="{{ t.items }}" as="it" hint-placeholder-count="5">
+                <span style="display:inline-flex; align-items:center; height:24px; padding:0 9px; border-radius:5px; background:{{ t.surface }}; color:{{ t.base }}; font-size:11.5px; font-weight:500;">{{ it }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- ACESSIBILIDADE -->
+    <section id="sec-a11y" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1100px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">13 · Sistema</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Acessibilidade</h2>
+      <p style="margin:16px 0 36px; font-size:16px; line-height:1.6; color:#45484C; max-width:64ch;">Conformidade <strong>WCAG 2.2 AA</strong>. O princípio não-negociável: significado nunca depende só de cor. Cada carimbo carrega <strong>cor + ícone + texto</strong> simultaneamente.</p>
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:30px;">
+        <sc-for list="{{ a11y }}" as="x" hint-placeholder-count="6">
+          <div style="display:flex; gap:14px; border:1px solid #EAEBED; border-radius:12px; padding:20px 22px;">
+            <span class="ms" style="font-size:22px; color:#007787; flex:none;">{{ x.icon }}</span>
+            <div><div style="font-size:14px; font-weight:600; margin-bottom:4px;">{{ x.k }}</div><div style="font-size:13px; color:#45484C; line-height:1.55;">{{ x.v }}</div></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="border:1px solid #EAEBED; border-radius:12px; padding:26px 28px; background:#F9FAFB;">
+        <div style="font-size:13px; font-weight:600; margin-bottom:16px;">Simulação de daltonismo — disciplinas permanecem distinguíveis por ícone</div>
+        <div style="display:flex; gap:24px; flex-wrap:wrap;">
+          <div>
+            <div style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0; margin-bottom:10px;">visão tricromática</div>
+            <div style="display:flex; gap:8px;"><div style="display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 9px; border-radius:6px; border:1.5px solid #A23D37; background:#FFEEEC; color:#A23D37; font-size:12px; font-weight:500;"><span class="ms" style="font-size:14px;">error</span>Crítico</div><div style="display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 9px; border-radius:6px; border:1.5px solid #00783A; background:#E9F8EC; color:#00783A; font-size:12px; font-weight:500;"><span class="ms" style="font-size:14px;">check_circle</span>OK</div></div>
+          </div>
+          <div style="filter:grayscale(1);">
+            <div style="font-family:'IBM Plex Mono'; font-size:10.5px; color:#9A9DA0; margin-bottom:10px;">acromático / monocromático</div>
+            <div style="display:flex; gap:8px;"><div style="display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 9px; border-radius:6px; border:1.5px solid #A23D37; background:#FFEEEC; color:#A23D37; font-size:12px; font-weight:500;"><span class="ms" style="font-size:14px;">error</span>Crítico</div><div style="display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 9px; border-radius:6px; border:1.5px solid #00783A; background:#E9F8EC; color:#00783A; font-size:12px; font-weight:500;"><span class="ms" style="font-size:14px;">check_circle</span>OK</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPORTAÇÃO -->
+    <section id="sec-export" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1100px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">14 · Sistema</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Sistema de exportação</h2>
+      <p style="margin:16px 0 36px; font-size:16px; line-height:1.6; color:#45484C; max-width:64ch;">Um único arquivo-mestre <strong>SVG</strong> por carimbo (vetor, texto convertido em contorno) é a fonte. Pipelines automáticos derivam cada formato-alvo a partir dele.</p>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <sc-for list="{{ exports }}" as="e" hint-placeholder-count="6">
+          <div style="display:grid; grid-template-columns:150px 1fr; gap:18px; align-items:center; border:1px solid #EAEBED; border-radius:12px; padding:18px 22px;">
+            <div style="display:flex; align-items:center; gap:10px;"><span class="ms" style="font-size:20px; color:#5D54AC;">{{ e.icon }}</span><span style="font-size:14px; font-weight:600;">{{ e.fmt }}</span></div>
+            <div style="font-size:13px; color:#45484C; line-height:1.55;">{{ e.v }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <pre style="margin:26px 0 0; font-family:'IBM Plex Mono'; font-size:12px; line-height:1.7; color:#45484C; background:#181B1F; color:#E4E7EA; border-radius:12px; padding:22px 26px; overflow-x:auto;"><span style="color:#9A9DA0;"># pipeline de build</span>
+tokens.json  ──▶  stamp.svg (mestre)
+                    │
+       ┌────────────┼────────────┬───────────┐
+       ▼            ▼            ▼           ▼
+   <span style="color:#6FA8E8;">PDF stamp</span>   <span style="color:#8FD3B6;">PNG @1-4x</span>   <span style="color:#C9A8F0;">Figma</span>     <span style="color:#E8B07A;">.AI / EPS</span>
+   Acrobat       PDF-XChange   variáveis    Illustrator
+   (.pdf)        (.xfdf)       de cor</pre>
+    </section>
+
+    <!-- ESCALABILIDADE -->
+    <section id="sec-scale" style="padding:72px 64px; border-bottom:1px solid #EAEBED; max-width:1100px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">15 · Sistema</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Escalabilidade futura</h2>
+      <p style="margin:16px 0 36px; font-size:16px; line-height:1.6; color:#45484C; max-width:64ch;">A consistência não depende de disciplina humana, mas de estrutura: um carimbo é uma linha de dados que herda tudo. Crescer de 100 para 1.000 não muda o design — só preenche registros.</p>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#EAEBED; border:1px solid #EAEBED; border-radius:12px; overflow:hidden;">
+        <sc-for list="{{ scaleStages }}" as="s" hint-placeholder-count="3">
+          <div style="background:#fff; padding:26px 24px;">
+            <div style="font-size:34px; font-weight:600; letter-spacing:-0.02em; color:{{ s.color }};">{{ s.n }}</div>
+            <div style="font-size:13px; font-weight:600; margin:6px 0 12px;">{{ s.label }}</div>
+            <p style="margin:0; font-size:12.5px; line-height:1.6; color:#6F7275;">{{ s.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:24px; border:1px solid #EAEBED; border-radius:12px; padding:22px 26px;">
+        <div style="font-size:13px; font-weight:600; margin-bottom:12px;">Registro canônico de um carimbo</div>
+        <pre style="margin:0; font-family:'IBM Plex Mono'; font-size:12px; line-height:1.7; color:#45484C; overflow-x:auto;">{ id:"REV_Crase", discipline:"REV", archetype:"stamp-default",
+  label:"Crase", icon:"spellcheck", severity:"normal",
+  tags:["gramatica"], aliases:["acento grave"] }   <span style="color:#9A9DA0;">// cor, forma e regras: herdadas</span></pre>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="sec-roadmap" style="padding:72px 64px 96px; max-width:1100px;">
+      <div style="font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#6F7275; margin-bottom:14px;">16 · Adoção aberta</div>
+      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.02em;">Roadmap de adoção aberta</h2>
+      <p style="margin:16px 0 44px; font-size:16px; line-height:1.6; color:#45484C; max-width:64ch;">O ESDS é um bem público para o mercado editorial brasileiro — gratuito, aberto e mantido pela comunidade. Cinco fases levam o sistema do desenho à adoção ampla, sem barreira de custo.</p>
+      <div style="display:flex; flex-direction:column; gap:0;">
+        <sc-for list="{{ roadmap }}" as="r" hint-placeholder-count="5">
+          <div style="display:grid; grid-template-columns:60px 1fr; gap:24px;">
+            <div style="display:flex; flex-direction:column; align-items:center;">
+              <div style="width:44px; height:44px; border-radius:50%; background:{{ r.color }}; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:15px; flex:none;">{{ r.phase }}</div>
+              <div style="width:2px; flex:1; background:#EAEBED; margin:6px 0; min-height:30px;"></div>
+            </div>
+            <div style="padding-bottom:34px;">
+              <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;">
+                <h3 style="margin:0; font-size:18px; font-weight:600;">{{ r.title }}</h3>
+                <span style="font-family:'IBM Plex Mono'; font-size:11.5px; color:#9A9DA0;">{{ r.time }}</span>
+              </div>
+              <p style="margin:8px 0 14px; font-size:14px; line-height:1.6; color:#45484C; max-width:62ch;">{{ r.body }}</p>
+              <div style="display:flex; flex-wrap:wrap; gap:7px;">
+                <sc-for list="{{ r.deliverables }}" as="d" hint-placeholder-count="3">
+                  <span style="display:inline-flex; align-items:center; gap:6px; height:26px; padding:0 11px; border-radius:6px; background:#F1F2F3; color:#45484C; font-size:12px; font-weight:500;"><span class="ms" style="font-size:14px; color:{{ r.color }};">check</span>{{ d }}</span>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:20px; border:1px solid #EAEBED; border-radius:14px; padding:30px 32px; background:linear-gradient(180deg,#F9FAFB,#fff);">
+        <div style="font-size:15px; font-weight:600; margin-bottom:8px;">Como contribuir</div>
+        <p style="margin:0 0 18px; font-size:13.5px; line-height:1.6; color:#45484C; max-width:70ch;">Tudo é aberto e de uso livre, inclusive por editoras, escolas e profissionais autônomos. A biblioteca cresce por contribuição da comunidade editorial — propondo carimbos, revisando termos e validando o uso em produção. Nenhum pacote é pago.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:180px; border:1px solid #EAEBED; border-radius:10px; padding:16px 18px;"><div style="display:flex; align-items:center; gap:8px;"><span class="ms" style="font-size:18px; color:#00783A;">volunteer_activism</span><div style="font-size:13px; font-weight:600;">Use livremente</div></div><div style="font-size:12px; color:#6F7275; margin-top:6px;">Baixe SVG/PNG, aplique no seu fluxo, sem custo nem cadastro.</div></div>
+          <div style="flex:1; min-width:180px; border:1.5px solid #2763AE; border-radius:10px; padding:16px 18px; background:#EAF4FF;"><div style="display:flex; align-items:center; gap:8px;"><span class="ms" style="font-size:18px; color:#2763AE;">add_comment</span><div style="font-size:13px; font-weight:600; color:#2763AE;">Proponha carimbos</div></div><div style="font-size:12px; color:#3f6f96; margin-top:6px;">Sugira novos termos seguindo a nomenclatura e a paleta.</div></div>
+          <div style="flex:1; min-width:180px; border:1px solid #EAEBED; border-radius:10px; padding:16px 18px;"><div style="display:flex; align-items:center; gap:8px;"><span class="ms" style="font-size:18px; color:#754BA0;">groups</span><div style="font-size:13px; font-weight:600;">Valide em produção</div></div><div style="font-size:12px; color:#6F7275; margin-top:6px;">Relate o uso real com revisores e equipes do PNLD.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="padding:40px 64px 64px; border-top:1px solid #EAEBED; max-width:1100px; display:flex; align-items:flex-start; gap:24px; flex-wrap:wrap; justify-content:space-between;">
+      <div style="max-width:54ch;">
+        <div style="display:flex; align-items:center; gap:9px; margin-bottom:10px;">
+          <span class="ms" style="font-size:18px; color:#00783A;">public</span>
+          <span style="font-size:13px; font-weight:600;">Recurso público e aberto</span>
+        </div>
+        <p style="margin:0 0 12px; font-size:12.5px; line-height:1.6; color:#6F7275;">O Editorial Stamps Design System é distribuído gratuitamente para o mercado editorial brasileiro, sem fins comerciais. Documentação e carimbos sob <strong style="color:#45484C;">CC BY 4.0</strong> — use, adapte e redistribua, atribuindo o crédito. Tipografia <strong style="color:#45484C;">IBM Plex</strong> (SIL OFL) e ícones <strong style="color:#45484C;">Material Symbols</strong> (Apache 2.0).</p>
+        <div style="font-size:12.5px; color:#6F7275;">Desenvolvido por <strong style="color:#181B1F;">Caroline Chiarelli</strong> · <a href="mailto:carolinechrlbr@gmail.com" style="color:#2763AE; font-weight:500;">carolinechrlbr@gmail.com</a> · <a href="https://www.linkedin.com/in/carolinechiarelli/" target="_blank" rel="noopener" style="color:#2763AE; font-weight:500;">LinkedIn</a></div>
+      </div>
+      <div style="font-family:'IBM Plex Mono'; font-size:11px; color:#9A9DA0; line-height:1.7;">
+        <div>ESDS · v1.0 · 2026</div>
+        <div>Caroline Chiarelli</div>
+        <div>Contribuições bem-vindas.</div>
+      </div>
+    </footer>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { active: 'sec-overview' };
+
+  componentDidMount() {
+    const ids = this.allSectionIds();
+    const setActive = (id) => {
+      document.querySelectorAll('[data-esds-nav] a[data-link]').forEach((a) => {
+        const on = a.getAttribute('data-link') === id;
+        a.style.background = on ? '#EAF0F6' : 'transparent';
+        a.style.color = on ? '#181B1F' : '#45484C';
+        a.style.fontWeight = on ? '600' : '450';
+        const dot = a.querySelector('span'); if (dot) dot.style.background = on ? '#2763AE' : 'transparent';
+      });
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-15% 0px -75% 0px', threshold: 0 });
+    requestAnimationFrame(() => {
+      ids.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+      setActive('sec-overview');
+      document.querySelectorAll('[data-esds-nav] a[data-link]').forEach((a) => {
+        a.addEventListener('mouseenter', () => { if (a.style.background !== 'rgb(234, 240, 246)') a.style.background = '#EEF0F2'; });
+        a.addEventListener('mouseleave', () => { if (a.style.color !== 'rgb(24, 27, 31)') a.style.background = 'transparent'; });
+      });
+    });
+    this._io = io;
+  }
+  componentWillUnmount() { if (this._io) this._io.disconnect(); }
+
+  allSectionIds() {
+    return ['sec-overview','sec-principles','sec-identity','sec-grid','sec-type','sec-color','sec-icons','sec-components','sec-anatomy','sec-states','sec-naming','sec-tokens','sec-categories','sec-a11y','sec-export','sec-scale','sec-roadmap'];
+  }
+
+  palette() {
+    return [
+      { code:'REV',  name:'Revisão Linguística', h:256, base:'#2763AE', surface:'#EAF4FF', surfaceStrong:'#D7EAFF', border:'#C2DAF9', rgb:'39, 99, 174',  cW:6.05, cS:5.46, icon:'spellcheck' },
+      { code:'PREP', name:'Preparação de Texto', h:222, base:'#00729A', surface:'#E4F7FE', surfaceStrong:'#CCEFFB', border:'#B4E0EF', rgb:'0, 114, 154',  cW:5.45, cS:4.95, icon:'edit_note' },
+      { code:'LAY',  name:'Diagramação',         h:190, base:'#007A74', surface:'#E4F9F7', surfaceStrong:'#CBF1EE', border:'#B2E3DF', rgb:'0, 122, 116',  cW:5.22, cS:4.76, icon:'view_column' },
+      { code:'PRD',  name:'Produção Editorial',  h:285, base:'#5D54AC', surface:'#F1F2FF', surfaceStrong:'#E4E5FF', border:'#D3D4F8', rgb:'93, 84, 172',  cW:6.28, cS:5.64, icon:'inventory_2' },
+      { code:'QA',   name:'QA Editorial',        h:328, base:'#8B438A', surface:'#FCEFFB', surfaceStrong:'#F7DFF6', border:'#EACCE8', rgb:'139, 67, 138', cW:6.45, cS:5.79, icon:'fact_check' },
+      { code:'REF',  name:'Referências',         h:240, base:'#006AA7', surface:'#E7F6FF', surfaceStrong:'#D1ECFF', border:'#BBDDF6', rgb:'0, 106, 167',  cW:5.78, cS:5.23, icon:'format_quote' },
+      { code:'IMG',  name:'Imagens',             h:168, base:'#007A54', surface:'#E6F9F1', surfaceStrong:'#CFF1E3', border:'#B9E3D1', rgb:'0, 122, 84',   cW:5.35, cS:4.88, icon:'image' },
+      { code:'TAB',  name:'Tabelas',             h:142, base:'#2D7526', surface:'#ECF8EA', surfaceStrong:'#D9EFD7', border:'#C6E0C2', rgb:'45, 117, 38',  cW:5.68, cS:5.16, icon:'table_rows' },
+      { code:'GRA',  name:'Gráficos',            h:96,  base:'#7B6100', surface:'#F8F4E3', surfaceStrong:'#EFE8CB', border:'#E1D8B3', rgb:'123, 97, 0',   cW:5.94, cS:5.38, icon:'bar_chart' },
+      { code:'A11Y', name:'Acessibilidade',      h:205, base:'#007787', surface:'#E3F8FA', surfaceStrong:'#CAF0F5', border:'#B2E2E7', rgb:'0, 119, 135',  cW:5.27, cS:4.79, icon:'accessibility_new' },
+      { code:'APR',  name:'Aprovação',           h:152, base:'#00783A', surface:'#E9F8EC', surfaceStrong:'#D5F0DB', border:'#C0E2C8', rgb:'0, 120, 58',   cW:5.61, cS:5.11, icon:'check_circle' },
+      { code:'PEND', name:'Pendências',          h:70,  base:'#925100', surface:'#FDF1E4', surfaceStrong:'#FAE4CC', border:'#EDD2B5', rgb:'146, 81, 0',   cW:6.15, cS:5.55, icon:'schedule' },
+      { code:'CRIT', name:'Erro Crítico',        h:27,  base:'#A23D37', surface:'#FFEEEC', surfaceStrong:'#FFDEDA', border:'#F7CCC6', rgb:'162, 61, 55',  cW:6.42, cS:5.72, icon:'error' },
+      { code:'PNLD', name:'PNLD',                h:305, base:'#754BA0', surface:'#F7F0FF', surfaceStrong:'#EEE2FE', border:'#DFD0F3', rgb:'117, 75, 160', cW:6.39, cS:5.74, icon:'school' },
+    ];
+  }
+
+  catMap() { const m = {}; this.palette().forEach(p => m[p.code] = p); return m; }
+
+  renderVals() {
+    const pal = this.palette();
+    const cm = this.catMap();
+
+    const heroStamps = [
+      { ...cm.REV, label:'Crase' }, { ...cm.LAY, label:'Viúva' }, { ...cm.QA, label:'Duplicidade' },
+      { ...cm.A11Y, label:'Contraste' }, { ...cm.PEND, label:'Aguardando autor' }, { ...cm.APR, label:'Aprovado' },
+      { ...cm.PNLD, label:'Habilidade' },
+    ];
+
+    const stats = [
+      { value:'14', label:'Disciplinas editoriais' },
+      { value:'12', label:'Arquétipos de componente' },
+      { value:'≥4.7:1', label:'Contraste mínimo (AA)' },
+      { value:'1.000+', label:'Carimbos escaláveis' },
+    ];
+
+    const principles = [
+      { num:'P1', icon:'visibility', color:'#2763AE', title:'Legibilidade', body:'O carimbo precisa ser lido a 100% e a 400% de zoom, em PDF impresso ou em tela. Contraste mínimo AA, rótulos curtos, ícone reforçando o texto — nunca o substituindo.' },
+      { num:'P2', icon:'account_tree', color:'#5D54AC', title:'Hierarquia visual', body:'Cor sinaliza disciplina; peso sinaliza severidade. O crítico salta, o informativo recua. O olho do revisor encontra o que importa em menos de um segundo.' },
+      { num:'P3', icon:'grid_view', color:'#007A74', title:'Consistência', body:'Mesma anatomia, mesma grade de 4 px, mesma família tipográfica em todo carimbo. Um novo carimbo deve parecer feito no mesmo dia que o primeiro.' },
+      { num:'P4', icon:'expand', color:'#754BA0', title:'Escalabilidade', body:'Tudo deriva de tokens. Adicionar a 1.001ª etiqueta não exige decisão de design — apenas preencher um registro de dados que herda cor, forma e regra.' },
+      { num:'P5', icon:'bolt', color:'#925100', title:'Eficiência', body:'Revisão é trabalho repetitivo em volume. Carimbos compactos, nomes previsíveis e atalhos reduzem o atrito de aplicar a marcação correta.' },
+      { num:'P6', icon:'deblur', color:'#6F7275', title:'Neutralidade visual', body:'O carimbo serve ao conteúdo, não a si mesmo. Sem ornamento, sem ruído, sem marca pessoal — uma camada de revisão que some quando resolvida.' },
+      { num:'P7', icon:'accessibility_new', color:'#007787', title:'Acessibilidade', body:'Daltonismo, baixa visão e zoom são casos de uso primários. Nunca depender só de cor: ícone + texto + forma carregam o significado em conjunto.' },
+    ];
+
+    const identityRows = [
+      { k:'Personalidade', v:'Profissional, precisa, discreta. A confiança de uma ferramenta técnica, não a euforia de um app de consumo.' },
+      { k:'Forma', v:'Retângulo de cantos suaves (raio 6 px). Geometria estável, previsível, alinhada à grade.' },
+      { k:'Peso visual', v:'Leve. Borda de 1,5 px e fundo em tinta clara (tint da cor) — o conteúdo do PDF permanece o protagonista.' },
+      { k:'Bordas', v:'Sólidas para estados firmes; tracejadas para pendências/aguardando. Sempre 1,5 px, na cor base da disciplina.' },
+      { k:'Sombras', v:'Ausentes por padrão. Profundidade é ruído num documento. Elevação só em camadas de UI web (tooltip, menu).' },
+      { k:'Transparência', v:'Fundo do tint a 100% de opacidade sobre branco; em sobreposição ao PDF, fundo a 92% para deixar o texto respirar.' },
+      { k:'Contraste', v:'Rótulo e ícone sempre na cor base (≥ 4,7:1 sobre o próprio tint). Críticos invertem para fundo sólido + texto branco.' },
+    ];
+
+    const spacing = [
+      { token:'space-1', px:'2px' }, { token:'space-2', px:'4px' }, { token:'space-3', px:'6px' },
+      { token:'space-4', px:'8px' }, { token:'space-5', px:'12px' }, { token:'space-6', px:'16px' },
+      { token:'space-7', px:'20px' }, { token:'space-8', px:'24px' }, { token:'space-9', px:'32px' },
+    ];
+    const radii = [
+      { token:'radius-none', px:'0px', use:'Tabelas, divisores' },
+      { token:'radius-sm', px:'3px', use:'Tags, badges' },
+      { token:'radius-md', px:'6px', use:'Carimbo padrão (default)' },
+      { token:'radius-lg', px:'10px', use:'Cartões, painéis' },
+      { token:'radius-full', px:'999px', use:'Indicador, selo redondo' },
+    ];
+
+    const typeScale = [
+      { token:'display', size:'40px', lh:'1.05', weight:600, sample:'Revisão editorial' },
+      { token:'h1', size:'28px', lh:'1.15', weight:600, sample:'Sistema de cores' },
+      { token:'h2', size:'22px', lh:'1.25', weight:600, sample:'Anatomia do carimbo' },
+      { token:'h3', size:'17px', lh:'1.35', weight:600, sample:'Estados do componente' },
+      { token:'body', size:'15px', lh:'1.55', weight:400, sample:'Texto de apoio e descrição' },
+      { token:'label', size:'13px', lh:'1.2', weight:500, sample:'Rótulo do carimbo' },
+      { token:'caption', size:'12px', lh:'1.4', weight:400, sample:'Metadado / código mono' },
+    ];
+    const typeRules = [
+      { k:'Caixa', v:'Rótulos em caixa baixa com inicial maiúscula (sentence case). Caixa alta só em códigos de prefixo (REV, QA).' },
+      { k:'Truncamento', v:'Rótulo em uma linha; excedente vira reticências (…). O nome completo aparece no tooltip / metadado.' },
+      { k:'Largura do rótulo', v:'Alvo de 1–2 palavras; máx. ~22 caracteres antes de truncar. Frases vão para o carimbo expandido.' },
+    ];
+
+    const iconSpecs = [
+      { k:'Biblioteca', v:'Material Symbols Rounded' },
+      { k:'Estilo', v:'Rounded · outline (FILL 0)' },
+      { k:'Peso (wght)', v:'500 (acompanha o rótulo)' },
+      { k:'Grade óptica', v:'opsz 24 · GRAD 0' },
+      { k:'Distância p/ texto', v:'gap 6px · ícone à esquerda' },
+    ];
+
+    const namingExamples = [
+      { ...cm.REV, label:'Ortografia', id:'REV_Ortografia' },
+      { ...cm.REV, label:'Crase', id:'REV_Crase' },
+      { ...cm.LAY, label:'Grid', id:'LAY_Grid' },
+      { ...cm.IMG, label:'Legenda', id:'IMG_Legenda' },
+      { ...cm.QA, label:'Duplicidade', id:'QA_Duplicidade' },
+      { ...cm.APR, label:'OK', id:'APR_OK' },
+      { ...cm.PEND, label:'Aguardando autor', id:'PRD_AguardandoAutor' },
+      { ...cm.PNLD, label:'Habilidade', id:'PNLD_Habilidade' },
+    ];
+
+    const tg = (icon, title, rows) => ({ icon, title, rows: rows.map(([k, v]) => ({ k, v })) });
+    const tokenGroups = [
+      tg('palette', 'color', [ ['color-rev-base','#2763AE'], ['color-rev-surface','#EAF4FF'], ['color-crit-base','#A23D37'], ['color-ink','#181B1F'], ['color-line','#EAEBED'] ]),
+      tg('space_bar', 'spacing', [ ['space-3','6px'], ['space-4','8px'], ['space-5','12px'], ['space-6','16px'] ]),
+      tg('rounded_corner', 'radius', [ ['radius-sm','3px'], ['radius-md','6px'], ['radius-lg','10px'], ['radius-full','999px'] ]),
+      tg('text_fields', 'typography', [ ['font-sans',"'IBM Plex Sans'"], ['font-mono',"'IBM Plex Mono'"], ['label-size','13px'], ['label-weight','500'] ]),
+      tg('border_style', 'border', [ ['border-width','1.5px'], ['border-style','solid'], ['border-dashed','dashed (pend.)'] ]),
+      tg('layers', 'elevation', [ ['elev-0','none (default)'], ['elev-1','0 1px 3px /.12 (web)'], ['focus-ring','0 0 0 3px /.28'] ]),
+      tg('opacity', 'opacity', [ ['opacity-disabled','0.6'], ['opacity-overlay','0.92'], ['opacity-resolved','0.5'] ]),
+      tg('animation', 'motion', [ ['motion-fast','120ms'], ['motion-base','200ms'], ['ease','cubic-bezier(.2,0,0,1)'] ]),
+    ];
+
+    const taxonomy = pal.map(p => ({ ...p }));
+    const taxItems = {
+      REV:['Ortografia','Crase','Concordância','Regência','Pontuação','Repetição'],
+      PREP:['Padronizar','Itálico','Versalete','Numeral','Sigla'],
+      LAY:['Viúva','Órfã','Rio','Entrelinha','Hifenização','Grid'],
+      PRD:['Aguardando autor','Enviar gráfica','Fechado','2ª prova'],
+      QA:['Duplicidade','Numeração','Sumário','Fôlio'],
+      REF:['Citação faltante','Normalizar ABNT','Nota de rodapé','URL morta'],
+      IMG:['Resolução','Legenda','Crédito','Sangria'],
+      TAB:['Alinhar coluna','Cabeçalho','Mesclar célula'],
+      GRA:['Eixo ilegível','Fonte dos dados','Cor inacessível'],
+      A11Y:['Contraste baixo','Alt-text','Ordem de leitura','Tag PDF'],
+      APR:['OK','Aprovado final','Revisado'],
+      PEND:['Aguardando','Revisar depois','Dúvida'],
+      CRIT:['Erro grave','Conteúdo faltante','Página em branco'],
+      PNLD:['Habilidade','Objeto conhec.','BNCC','Componente'],
+    };
+    taxonomy.forEach(t => { t.items = taxItems[t.code] || []; });
+
+    const a11y = [
+      { icon:'contrast', k:'Contraste', v:'Texto e ícone ≥ 4,5:1; todos os 14 matizes superam 5,2:1 sobre branco e 4,7:1 sobre o tint.' },
+      { icon:'palette', k:'Daltonismo', v:'Cor nunca é o único canal. Ícone + rótulo distinguem disciplina em deuteranopia, protanopia e tritanopia.' },
+      { icon:'zoom_in', k:'Zoom', v:'Vetor puro: nítido de 50% a 800%. Sem rasterização, sem perda de legibilidade.' },
+      { icon:'text_increase', k:'Legibilidade', v:'Corpo mínimo 11 px no compacto; altura de linha e tracking calibrados em IBM Plex.' },
+      { icon:'touch_app', k:'Alvo de toque', v:'Área clicável ≥ 24 px em PDF e ≥ 44 px em UI web, mesmo no carimbo compacto.' },
+      { icon:'description', k:'PDF acessível', v:'Cada carimbo exporta com /Alt text estruturado para leitores de tela (PDF/UA).' },
+    ];
+
+    const exports = [
+      { icon:'shape_line', fmt:'SVG', v:'Arquivo-mestre. Vetor, texto em contorno, cores como variáveis CSS — fonte de toda derivação.' },
+      { icon:'picture_as_pdf', fmt:'PDF / Acrobat', v:'Stamp dinâmico para a paleta personalizada do Acrobat (Comment ▸ Stamps ▸ Custom).' },
+      { icon:'stylus_note', fmt:'PDF-XChange', v:'Exportação .xfdf + biblioteca de stamps importável, preservando nome e metadados.' },
+      { icon:'design_services', fmt:'Figma', v:'Componentes com variáveis de cor por disciplina e propriedades de variante (densidade, severidade).' },
+      { icon:'brush', fmt:'Illustrator', v:'.AI / EPS para uso editorial em provas impressas e materiais de marca.' },
+      { icon:'image', fmt:'PNG @1–4x', v:'Rasterização de fallback para ferramentas sem suporte a vetor, em densidades retina.' },
+    ];
+
+    const scaleStages = [
+      { n:'100', color:'#00783A', label:'Fundação', body:'As disciplinas essenciais cobertas. Tudo curado à mão, validado com revisores reais. Define os padrões de ouro.' },
+      { n:'300', color:'#2763AE', label:'Cobertura', body:'Variantes e casos especializados (ABNT, jurídico, didático). Geração assistida por template a partir do registro de dados.' },
+      { n:'1.000+', color:'#754BA0', label:'Plataforma', body:'Editoras criam carimbos próprios herdando o sistema. Curadoria por governança, não por design manual. Consistência garantida por estrutura.' },
+    ];
+
+    const roadmap = [
+      { phase:'1', color:'#2763AE', title:'Fundação do sistema', time:'Mês 1–2', body:'Tokens, paleta OKLCH, arquétipos e nomenclatura congelados. Este documento vira a fonte da verdade versionada.', deliverables:['Tokens.json','14 disciplinas','12 arquétipos'] },
+      { phase:'2', color:'#007A74', title:'Biblioteca núcleo', time:'Mês 2–4', body:'Os 60 carimbos essenciais desenhados e validados com revisores e copidesques em projetos reais.', deliverables:['60 SVG mestres','Teste com revisores','Guia de uso'] },
+      { phase:'3', color:'#5D54AC', title:'Pipeline de exportação', time:'Mês 4–5', body:'Automação SVG → Acrobat / PDF-XChange / Figma / Illustrator. Um build, todos os formatos.', deliverables:['Build automático','Pacote Acrobat','Kit Figma'] },
+      { phase:'4', color:'#925100', title:'Conjuntos por disciplina', time:'Mês 5–8', body:'Coleções abertas e gratuitas por área: PNLD, ABNT acadêmico, jurídico e localização, doadas à comunidade editorial.', deliverables:['Conjunto PNLD','Conjunto ABNT','Uso livre'] },
+      { phase:'5', color:'#754BA0', title:'Governança da comunidade', time:'Mês 8–12', body:'Mantida em repositório aberto: qualquer pessoa propõe carimbos; um comitê editorial cura. Escala para 1.000+ sem perder consistência nem cobrar.', deliverables:['Repositório aberto','Comitê editorial','Contribuições'] },
+    ];
+
+    return { heroStamps, stats, principles, identityRows, spacing, radii, typeScale, typeRules, palette: pal, iconSpecs, namingExamples, tokenGroups, taxonomy, a11y, exports, scaleStages, roadmap };
+  }
+}
+</script>
+</body>
+</html>
