@@ -1,59 +1,59 @@
 # Editorial Stamps Design System (ESDS)
 
-Um padrão visual aberto para a revisão editorial profissional — uma biblioteca de carimbos digitais para **Adobe Acrobat**, **PDF-XChange Editor** e demais ferramentas de revisão de PDF, mais o design system que a sustenta.
+An open visual standard for professional editorial review — a digital stamp library for **Adobe Acrobat**, **PDF-XChange Editor**, and other PDF review tools, plus the design system that supports it.
 
-Feito para revisores, preparadores de texto, copidesques, diagramadores, designers editoriais, QA editorial, produtores, localizadores e equipes do PNLD.
+Created for proofreaders, copyeditors, text editors, layout designers, editorial designers, editorial QA professionals, producers, localizers, and PNLD teams.
 
-**Recurso público e gratuito — sem fins comerciais.**
+**Public, free, and open resource.**
 
 ---
 
 ## 🌐 Site / Demo
 
-Abra `index.html` (seletor de idioma) ou vá direto:
+Open `index.html` (language selector) or go directly to:
 
-- **Português:** `pt/index.html`
-- **English:** `en/index.html`
+* **Português:** `pt/index.html`
+* **English:** `en/index.html`
 
-Cada idioma traz três páginas: a **home**, a **biblioteca de carimbos** (270+ carimbos em 14 disciplinas) e o **design system** completo.
+Each language includes three pages: the **home page**, the **stamp library** (270+ stamps across 14 disciplines), and the complete **design system**.
 
-## 📁 Estrutura
+## 📁 Structure
 
-```
-index.html          → seletor de idioma (PT / EN)
-pt/                  → versão em português
+```text
+index.html          → language selector (PT / EN)
+pt/                  → Portuguese version
   index.html        → home
-  biblioteca.html   → catálogo de carimbos
+  biblioteca.html   → stamp catalog
   sistema.html      → design system
   support.js        → runtime
-en/                  → versão em inglês (mesma estrutura)
+en/                  → English version (same structure)
 ```
 
-## 🏷️ Os carimbos
+## 🏷️ The stamps
 
-São 14 disciplinas editoriais, cada uma com seu matiz (construído em OKLCH, todas aprovadas em WCAG AA): Revisão Linguística, Preparação de Texto, Diagramação, Produção Editorial, QA, Referências, Imagens, Tabelas, Gráficos, Acessibilidade, Aprovação, Pendências, Erro Crítico e PNLD.
+There are 14 editorial disciplines, each with its own hue (built in OKLCH, all WCAG AA approved): Language Review, Copyediting, Layout, Editorial Production, QA, References, Images, Tables, Charts, Accessibility, Approval, Pending Issues, Critical Error, and PNLD.
 
-No catálogo você pode **buscar**, **filtrar por disciplina**, alternar a **densidade** (compacto / padrão / expandido), **copiar o ID** (ex.: `REV_Crase`) e **baixar** cada carimbo em **SVG**, **PNG transparente** ou **PDF** — individualmente ou em lote (`.zip`).
+In the catalog, you can **search**, **filter by discipline**, switch **density** modes (compact / standard / expanded), **copy the ID** (e.g., `REV_Crase`), and **download** each stamp as **SVG**, **transparent PNG**, or **PDF** — individually or in bulk (`.zip`).
 
-### Importar no Adobe Acrobat
+### Importing into Adobe Acrobat
 
-1. Baixe o carimbo em **PDF** (formato que o Acrobat usa para carimbos personalizados).
-2. No Acrobat: **Ferramentas ▸ Carimbo ▸ Carimbos personalizados ▸ Criar ▸ Procurar** → selecione o PDF.
-3. O carimbo fica disponível na sua paleta. O PNG transparente também funciona em ferramentas que aceitam imagem.
+1. Download the stamp as a **PDF** (the format Acrobat uses for custom stamps).
+2. In Acrobat: **Tools ▸ Stamp ▸ Custom Stamps ▸ Create ▸ Browse** → select the PDF.
+3. The stamp will be available in your palette. The transparent PNG also works in tools that accept image files.
 
-## 🚀 Publicar com GitHub Pages
+## 🚀 Publishing with GitHub Pages
 
-Em **Settings ▸ Pages**, selecione a branch `main` e a pasta `/ (root)`. Em cerca de um minuto o site fica no ar em `https://SEU-USUARIO.github.io/NOME-DO-REPO/`.
+In **Settings ▸ Pages**, select the `main` branch and the `/ (root)` folder. In about one minute, the site will be live at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
 
-## 📄 Licença
+## 📄 License
 
-Documentação e carimbos sob **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** — use, adapte e redistribua, inclusive comercialmente, desde que com atribuição. Veja [`LICENSE`](LICENSE).
+Documentation and stamps under **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** — use, adapt, and redistribute, including commercially, provided attribution is given. See [`LICENSE`](LICENSE).
 
-Tipografia **IBM Plex** (SIL OFL) · Ícones **Material Symbols** (Apache 2.0).
+Typography: **IBM Plex** (SIL OFL) · Icons: **Material Symbols** (Apache 2.0).
 
-## ✍️ Créditos
+## ✍️ Credits
 
-Desenvolvido por **Caroline Chiarelli**
-✉️ carolinechrlbr@gmail.com · 🔗 [LinkedIn](https://www.linkedin.com/in/carolinechiarelli/)
+Developed by **Caroline Chiarelli**
+✉️ [carolinechrlbr@gmail.com](mailto:carolinechrlbr@gmail.com) · 🔗 [LinkedIn](https://www.linkedin.com/in/carolinechiarelli/)
 
-Contribuições são bem-vindas.
+Contributions are welcome.
